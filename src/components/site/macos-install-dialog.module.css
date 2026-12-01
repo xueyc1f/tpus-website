@@ -1,0 +1,169 @@
+.dialog {
+  position: fixed;
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d7e1f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 80px #172d5033;
+  color: #172d50;
+  font: inherit;
+}
+
+.dialog::backdrop {
+  background: #12244280;
+}
+
+.heading {
+  padding-right: 30px;
+}
+
+.heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+.heading h2:focus {
+  outline: none;
+}
+
+.heading p,
+.steps p {
+  margin-top: 7px;
+  color: #4e607c;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.closeButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #4e607c;
+}
+
+.closeButton:hover {
+  background: #edf3ff;
+  color: #1f4ead;
+}
+
+.steps {
+  margin: 24px 0;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.steps li {
+  padding-left: 5px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.steps li + li {
+  margin-top: 20px;
+}
+
+.steps strong {
+  font-weight: 600;
+}
+
+.steps p > code {
+  overflow-wrap: anywhere;
+}
+
+.commandBox {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #d7e1f0;
+  border-radius: 8px;
+  background: #f4f7fc;
+}
+
+.commandBox pre {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.commandBox code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.copyButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #bccce5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f4ead;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.copyButton:hover {
+  border-color: #1f4ead;
+}
+
+.copyButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.steps .copyStatus {
+  color: #405777;
+  font-size: 12px;
+}
+
+.note {
+  padding-top: 16px;
+  border-top: 1px solid #dce5f2;
+  color: #65758f;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 599px) {
+  .dialog {
+    padding: 24px 20px 20px;
+  }
+
+  .heading h2 {
+    font-size: 22px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

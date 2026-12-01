@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Github, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
@@ -77,7 +78,13 @@ function Footer({ variant = 'default', className }: FooterProps) {
                   variant="muted"
                   className="text-xs flex items-center gap-1"
                 >
-                  <img src="/police.png" alt="公安备案" className="w-4 h-4" />
+                  <Image
+                    src="/police.png"
+                    alt="公安备案"
+                    width={16}
+                    height={16}
+                    className="w-4 h-4"
+                  />
                   <a
                     href="https://beian.mps.gov.cn/#/query/webSearch?code=51010702043662"
                     target="_blank"
@@ -188,7 +195,13 @@ function Footer({ variant = 'default', className }: FooterProps) {
                     variant="muted"
                     className="text-xs flex items-center gap-1"
                   >
-                    <img src="/police.png" alt="公安备案" className="w-4 h-4" />
+                    <Image
+                      src="/police.png"
+                      alt="公安备案"
+                      width={16}
+                      height={16}
+                      className="w-4 h-4"
+                    />
                     <a
                       href="https://beian.mps.gov.cn/#/query/webSearch?code=51010702043662"
                       target="_blank"

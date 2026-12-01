@@ -161,18 +161,6 @@ const defaultPlatforms: Platform[] = [
   },
 ];
 
-// 简化的状态指示器函数（现在使用圆点指示器）
-function getStatusColor(status: Platform['status']) {
-  switch (status) {
-    case 'active':
-      return 'bg-green-500';
-    case 'beta':
-      return 'bg-yellow-500';
-    default:
-      return 'bg-gray-400';
-  }
-}
-
 export function PlatformsSection({
   title = '全平台覆盖，一键触达全网',
   subtitle = '支持主流社交媒体平台，让您的内容覆盖更广泛的受众群体',

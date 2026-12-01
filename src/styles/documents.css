@@ -1,0 +1,100 @@
+.document-page {
+  padding: 138px 0 120px;
+  min-height: 80svh;
+}
+.document-container {
+  max-width: 1000px;
+}
+.document-back {
+  font-size: 12px;
+  color: #606a7f;
+  margin-bottom: 40px;
+}
+.document-page h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  margin-block: 20px 26px;
+}
+.document-lead {
+  font-size: 17px;
+  color: #677288;
+  max-width: 680px;
+  line-height: 1.9;
+}
+.document-content {
+  margin-top: 60px;
+  max-width: 800px;
+}
+.document-content h2 {
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  margin: 42px 0 18px;
+}
+.document-content h3 {
+  font-size: 17px;
+  margin: 28px 0 12px;
+}
+.document-content p,
+.document-content li {
+  font-size: 14px;
+  line-height: 1.95;
+  color: #5c6679;
+  margin-bottom: 15px;
+}
+.document-content ol,
+.document-content ul {
+  padding-left: 24px;
+}
+.document-content a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: #303c54;
+}
+.document-content a:hover {
+  color: #3b5384;
+}
+.document-note {
+  background: #e0e4ec;
+  border-left: 2px solid #8090af;
+  padding: 24px 26px;
+  margin-block: 30px;
+  border-radius: 0 6px 6px 0;
+}
+.document-note p:last-child {
+  margin-bottom: 0;
+}
+.guide-step {
+  padding-block: 12px 30px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 599px) {
+  .document-page {
+    padding-top: 106px;
+    padding-bottom: 75px;
+  }
+  .document-back {
+    margin-bottom: 26px;
+  }
+  .document-page h1 {
+    font-size: 38px;
+  }
+  .document-lead {
+    font-size: 14px;
+  }
+  .document-content {
+    margin-top: 38px;
+  }
+  .document-content h2 {
+    font-size: 21px;
+  }
+  .document-content p,
+  .document-content li {
+    font-size: 13px;
+  }
+  .document-note {
+    padding: 20px;
+  }
+}

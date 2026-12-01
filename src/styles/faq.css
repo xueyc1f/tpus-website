@@ -1,0 +1,169 @@
+/* 问答保持静态展开；数据流示意将隐私边界放在可见内容旁。 */
+.faq-section {
+  background: #f7f9fd;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  align-items: start;
+  gap: 72px;
+}
+
+.faq-intro h2 {
+  color: #172d50;
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.faq-intro > p {
+  max-width: 380px;
+  margin-top: 13px;
+  color: #4e607c;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.faq-data-path {
+  margin-top: 26px;
+  padding: 20px 16px;
+  border: 1px solid #d9e2ef;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.faq-data-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+}
+
+.faq-data-node {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #263d60;
+  text-align: center;
+}
+
+.faq-data-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 6px;
+  background: #eaf1ff;
+  color: #1f4ead;
+}
+
+.faq-data-node strong {
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.faq-data-arrow {
+  position: absolute;
+  top: 20px;
+  right: -11px;
+  z-index: 1;
+  color: #526783;
+}
+
+.faq-intro .text-link {
+  margin-top: 15px;
+  color: #263f66;
+}
+
+.faq-list {
+  border-top: 1px solid #d9e2ef;
+}
+
+.faq-item {
+  padding-block: 17px 18px;
+  border-bottom: 1px solid #d9e2ef;
+}
+
+.faq-item h3 {
+  color: #172d50;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+.faq-item > p {
+  max-width: 650px;
+  margin-top: 7px;
+  color: #4e607c;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+@media (max-width: 959px) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 36px;
+  }
+
+  .faq-data-path {
+    padding-inline: 10px;
+  }
+
+  .faq-data-node strong {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 799px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .faq-data-path {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 599px) {
+  .faq-data-path {
+    margin-top: 19px;
+    padding: 12px 6px;
+  }
+
+  .faq-data-node {
+    min-height: 80px;
+    gap: 7px;
+  }
+
+  .faq-data-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-data-node strong {
+    font-size: 10px;
+  }
+
+  .faq-item {
+    padding-block: 13px 14px;
+  }
+
+  .faq-item h3 {
+    font-size: 13px;
+  }
+
+  .faq-item > p {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+}

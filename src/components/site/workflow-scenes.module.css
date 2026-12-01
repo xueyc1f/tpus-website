@@ -1,0 +1,457 @@
+.sceneAmbient {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#1f4ead1a 0.7px, transparent 0.7px);
+  background-size: 17px 17px;
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 80%);
+}
+.scenePanel {
+  position: absolute;
+  inset: 25px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recordingScene,
+.replayScene,
+.evidenceScene {
+  width: 100%;
+  position: relative;
+  max-width: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eff1f6;
+  color: #29303f;
+  box-shadow: 0 16px 32px #060a1325;
+}
+.browserToolbar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  background: #e0e4ec;
+  border-bottom: 1px solid #d0d6e3;
+  padding: 0 13px;
+  font-size: 7px;
+  color: #7c879c;
+}
+.browserToolbar > div {
+  display: flex;
+  gap: 3px;
+}
+.browserToolbar i {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: #b7becb;
+}
+.browserToolbar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.browserToolbar > .recordingPill {
+  color: #ba886f;
+  font-size: 6px;
+}
+.recordingPill > span {
+  height: 4px;
+  width: 4px;
+  background: #c78869;
+  border-radius: 50%;
+}
+.recordingBody {
+  padding: 23px 27px;
+  position: relative;
+}
+.visualEyebrow {
+  font-size: 7px;
+  color: #5f7391;
+}
+.recordingBody h4 {
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  margin: 10px 0 20px;
+}
+.recordingField {
+  margin-top: 13px;
+  font-size: 7px;
+  color: #7c879c;
+}
+.recordingField > span {
+  display: block;
+  margin-bottom: 6px;
+}
+.recordingField > strong {
+  display: block;
+  border: 1px solid #bdc5d6;
+  background: #f8f9fc;
+  border-radius: 3px;
+  padding: 9px 11px;
+  font-size: 9px;
+  font-weight: 400;
+  color: #5a667f;
+}
+.textLines {
+  padding: 11px;
+  border: 1px solid #ccd3e0;
+  background: #f8f9fc;
+  border-radius: 3px;
+}
+.textLines > i {
+  display: block;
+  height: 2px;
+  background: #d8dde6;
+  margin-bottom: 7px;
+  width: 92%;
+}
+.textLines > i:nth-child(2) {
+  width: 77%;
+}
+.textLines > i:last-child {
+  width: 57%;
+  margin-bottom: 0;
+}
+.recordingAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: fit-content;
+  padding: 8px 13px;
+  border-radius: 3px;
+  margin-top: 18px;
+  font-size: 7px;
+  background: #3f4b63;
+  color: #e3e9f5;
+}
+.recordPointer {
+  position: absolute;
+  right: 82px;
+  bottom: 74px;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  color: #222836;
+  filter: drop-shadow(0 2px 1px #fff);
+}
+.recordPointer > span {
+  transform: translateY(12px);
+  background: #bfcbe2;
+  border-radius: 3px;
+  padding: 4px 8px;
+  color: #394867;
+  font-size: 6px;
+}
+.recordedAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid #d0d6e3;
+  background: #e4e8f0;
+  color: #7e889d;
+  font-size: 6px;
+}
+.recordedAction > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.recordedAction > span:first-child {
+  color: #697793;
+}
+.sceneTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8px;
+  padding: 13px 17px;
+  background: #e0e4ec;
+  color: #586681;
+  border-bottom: 1px solid #d4dae5;
+}
+.sceneTopline > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sceneType {
+  font-size: 6px;
+  color: #5f7391;
+}
+.scriptTitle {
+  padding: 24px 27px 0;
+}
+.scriptIcon {
+  height: 43px;
+  width: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c2cbde;
+  background: #e0e5ee;
+  color: #717f9c;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.scriptTitle h4 {
+  font-size: 21px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.scriptTitle p {
+  font-size: 9px;
+  color: #5f7391;
+  margin-top: 7px;
+}
+.variableRows {
+  margin: 22px 27px;
+  border-top: 1px solid #d0d7e4;
+}
+.variableRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #d0d7e4;
+  font-size: 8px;
+  color: #5f7391;
+}
+.variableRow code {
+  font-size: 9px;
+  color: #5d6c89;
+  background: #e1e5ee;
+  border: 1px solid #d4dae6;
+  padding: 2px 11px;
+  border-radius: 3px;
+  min-width: 127px;
+  text-align: center;
+}
+.replaySummary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 8px;
+  padding: 14px;
+  background: #e0e4ed;
+  color: #717f9c;
+}
+.evidenceHeading {
+  padding: 23px 27px 20px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.evidenceHeading > span {
+  width: 47px;
+  height: 51px;
+  display: grid;
+  place-items: center;
+  background: #dce2ed;
+  color: #72819e;
+  border: 1px solid #cdd5e4;
+  border-radius: 9px;
+}
+.evidenceHeading h4 {
+  font-size: 21px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.5;
+  margin: 0;
+}
+.resultVerified {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 2px 24px 0;
+  padding: 13px;
+  background: #dce2ed;
+  border: 1px solid #c6cfe1;
+  border-radius: 5px;
+}
+.resultIcon {
+  color: #6e7d9c;
+}
+.resultVerified strong {
+  font-size: 10px;
+  font-weight: 550;
+}
+.resultVerified p {
+  font-size: 7px;
+  color: #5c7293;
+  margin-top: 4px;
+}
+.resultBadge {
+  margin-left: auto;
+  font-size: 6px;
+  padding: 3px 5px;
+  background: #ccd4e5;
+  color: #4c658e;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.evidenceLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 37px 17px;
+  color: #929bad;
+  font-size: 7px;
+}
+.evidenceLink > svg:last-child {
+  margin-left: auto;
+}
+.resultPending {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  margin: 0 24px 25px;
+  background: #f0ede2;
+  border: 1px solid #e7e0cc;
+  border-radius: 5px;
+  color: #806b36;
+}
+.resultPending strong {
+  font-size: 10px;
+  font-weight: 550;
+}
+.resultPending p {
+  font-size: 7px;
+  color: #786946;
+  margin-top: 4px;
+}
+.workflowSceneCounter {
+  position: absolute;
+  bottom: 10px;
+  right: 13px;
+  font-size: 7px;
+  color: #5d687e;
+  font-variant-numeric: tabular-nums;
+}
+.workflowSceneCounter > span {
+  color: #92a4c8;
+  margin-right: 2px;
+}
+
+@media (max-width: 1199px) {
+  .scenePanel {
+    inset-inline: 20px;
+  }
+}
+@media (max-width: 1023px) {
+  .scenePanel {
+    inset: 20px 16px;
+  }
+  .recordingBody {
+    padding: 20px;
+  }
+  .recordingBody h4 {
+    font-size: 18px;
+  }
+  .browserToolbar {
+    padding-inline: 10px;
+    font-size: 6px;
+  }
+  .evidenceHeading {
+    padding-inline: 18px;
+    gap: 12px;
+  }
+  .evidenceHeading h4 {
+    font-size: 18px;
+  }
+  .resultVerified {
+    margin-inline: 15px;
+    padding: 10px;
+  }
+  .resultVerified strong,
+  .resultPending strong {
+    font-size: 9px;
+  }
+  .resultVerified p,
+  .resultPending p {
+    font-size: 6px;
+  }
+  .resultPending {
+    margin-inline: 15px;
+  }
+  .scriptTitle {
+    padding-inline: 20px;
+  }
+  .scriptTitle h4 {
+    font-size: 18px;
+  }
+  .variableRows {
+    margin-inline: 20px;
+  }
+}
+@media (max-width: 699px) {
+  .scenePanel {
+    inset: 23px;
+  }
+  .browserToolbar {
+    font-size: 7px;
+  }
+  .recordingBody {
+    padding-inline: 24px;
+  }
+  .recordingBody h4 {
+    font-size: 21px;
+  }
+  .recordingField {
+    font-size: 8px;
+  }
+  .recordingField > strong {
+    font-size: 9px;
+  }
+  .recordingAction {
+    font-size: 8px;
+    padding: 10px 13px;
+  }
+  .recordedAction {
+    font-size: 6px;
+  }
+  .evidenceHeading h4 {
+    font-size: 21px;
+  }
+  .evidenceHeading {
+    padding-inline: 22px;
+  }
+  .resultVerified,
+  .resultPending {
+    margin-inline: 20px;
+  }
+  .resultVerified p,
+  .resultPending p {
+    font-size: 7px;
+  }
+  .scriptTitle h4 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 359px) {
+  .scenePanel {
+    inset-inline: 14px;
+  }
+  .browserToolbar {
+    padding-inline: 9px;
+  }
+  .browserToolbar > .recordingPill {
+    font-size: 5px;
+  }
+  .resultVerified {
+    gap: 7px;
+  }
+  .resultBadge {
+    font-size: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recordPointer {
+    display: none;
+  }
+}

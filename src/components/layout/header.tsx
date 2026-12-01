@@ -4,6 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { site } from '@/lib/site-content';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 
@@ -27,7 +28,7 @@ const navigationItems: NavigationItem[] = [
   { label: '联系', href: '#contact' },
   {
     label: '手册',
-    href: 'https://fcn02uha9bv6.feishu.cn/wiki/C3YDwRja9iEzw5kW5vicfkebnoe?from=from_copylink',
+    href: site.docsUrl,
     external: true,
   },
   {

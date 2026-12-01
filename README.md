@@ -1,200 +1,110 @@
-# TurboPush 官方网站 | [MCP服务,对接AI大模型或龙虾](https://github.com/xueyc1f/turbopush-mcp)
+# Tpus 产品官网
 
-<div align="center">
+Tpus 的内容与多平台发布工作台官网，使用 Next.js 15 App Router、React 19、TypeScript 和 Tailwind CSS 4，产出可独立部署的静态页面。
 
-<img src="https://www.turbopush.top/logo.png" alt="TurboPush Logo" width="150" height="auto" />
+产品能力以 `../tpus-project/README.md` 和当前操作手册为依据。官网不依赖兄弟仓库运行，也不修改桌面产品与其操作手册。
 
-**一键发布工具TurboPush 先锋版震撼发布！**
+## 本地运行
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-15.4.2-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.1.0-blue)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-
-[🌐 官方网站](https://www.turbopush.top) | [📥 立即下载](https://www.turbopush.top/#download) | [📖 安装指南](#installation)
-
-</div>
-
-## 💬 群聊
-
-| QQ                       | WX                       |
-| ------------------------ | ------------------------ |
-| ![QQ](./public/tpqq.jpg) | ![WX](./public/tpwx.jpg) |
-
-## 已支持平台
-
-| 支持平台   | 支持类型       |
-| ---------- | -------------- |
-| 微信公众号 | 文章/图文/视频 |
-| 头条       | 文章/图文/视频 |
-| 知乎       | 文章/图文/视频 |
-| 百家号     | 文章/图文/视频 |
-| 新浪微博   | 文章/图文/视频 |
-| 企鹅号     | 文章/视频      |
-| 掘金       | 文章/图文      |
-| B站        | 文章/视频      |
-| A站        | 文章/视频      |
-| 简书       | 文章           |
-| 小红书     | 图文/视频      |
-| 抖音       | 图文/视频      |
-| 快手       | 图文/视频      |
-| 微信视频号 | 图文/视频      |
-| 微视       | 视频           |
-| CSDN       | 文章/视频      |
-| TikTok     | 视频           |
-| YouTube    | 视频           |
-| X          | 图文/视频      |
-| 拼多多     | 视频           |
-
-## 🚀 关于 TurboPush
-
-TurboPush 是一款基于 **Tauri + React** 构建的跨平台桌面应用，专为内容创作者打造的多平台内容管理解决方案。**先锋版完全免费**，支持 Mac、Windows、Linux 系统，安装包仅 20M 左右。
-
-### ✨ 核心特性
-
-- **🌐 跨平台内容发布**：一键发布至微信、头条、知乎、微博等多个社交平台
-- **📝 内置 Markdown 编辑器**：集成 [doocs md](https://github.com/doocs/md) 编辑器并深度定制，支持本地图库，支持docx/html/wiki等文件与markdown互转
-- **🔒 数据安全保障**：所有数据本地存储，敏感信息加密保护
-- **⚡ 高效轻量**：Rust 后端 + TypeScript 前端，极致性能体验
-- **📊 数据分析**：自动统计阅读量、评论、收藏等数据，优化内容策略
-- **🎨 样式兼容**：全平台文章样式不错乱，保持一致的视觉效果
-
-## 🎯 为什么选择 TurboPush？
-
-### 💡 功能亮点
-
-- **集成开源**：内置 [doocs md](https://github.com/doocs/md) (WeChat Markdown Editor)，无需配置图库，开箱即用
-- **统一界面**：支持浏览器发布和后台发布，不影响其他工作
-- **模板设置**：保存常用平台配置为模板，真正做到一键发布
-- **多账号管理**：轻松绑定与切换多平台账户，支持同平台多账号
-- **实时同步**：SSE 实时更新，内容发布状态即时同步
-
-### 🛡️ 安全优势
-
-- **本地存储**：所有数据均在本地存储，不收集用户任何数据，欢迎技术大佬抓包验证
-- **隐私保护**：登录无需手机号/邮箱，仅需公众号验证码
-- **数据加密**：敏感数据本地加密存储，只能被用户账号解密
-
-## 🔧 技术栈
-
-本网站基于现代化技术栈构建：
-
-- **框架**: Next.js 15.4.2
-- **UI 库**: React 19.1.0
-- **语言**: TypeScript 5
-- **样式**: Tailwind CSS 4
-- **组件**: Radix UI
-- **图标**: Lucide React
-- **部署**: Vercel
-
-## 🚀 快速开始
-
-### 环境要求
-
-- Node.js 18+
-- npm/yarn/pnpm
-
-### 安装依赖
+使用 Node.js 22.22+ LTS 或更新的 LTS 版本。
 
 ```bash
-npm install
-# 或
-yarn install
-# 或
-pnpm install
-```
-
-### 开发模式
-
-```bash
+npm ci
 npm run dev
-# 或
-yarn dev
-# 或
-pnpm dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 查看结果。
+开发入口为 `http://localhost:3000`。需要指定端口时：
 
-### 构建部署
+```bash
+npm run dev -- --hostname 127.0.0.1 --port 3100
+```
+
+## 构建与静态预览
 
 ```bash
 npm run build
-npm run start
+npm run preview
 ```
 
-## 📱 TurboPush 应用安装说明 {#installation}
+生产文件位于 `out/`，预览地址为 `http://localhost:3101`；`npm start` 通过静态服务器在 3000 端口提供相同产物。构建期间无需下载外部字体，Manrope 字体与许可证已保存在 `public/fonts/`。
 
-### macOS 系统
+`out/` 可部署到支持目录索引的静态托管平台。保留尾斜杠及各目录的 `index.html`，不要把 JS、CSS 或字体请求改写成 HTML。安全响应头应在实际托管平台配置。
 
-由于代码未进行签名，Mac 安装后可能提示"已损坏/未验证的开发者"：
+## 页面与产品事实
 
-1. 点击取消
-2. 在终端执行：
-   ```bash
-   sudo xattr -rd com.apple.quarantine "/Applications/Turbo Push.app"
-   ```
-3. 输入系统密码即可正常使用
+- `/`：产品体验、发布流程、AI 与知识连接、FAQ、安装入口。
+- `/guide/`：首次使用与第一次发布的步骤和官方手册入口。
+- `/privacy/`：官网与产品本地存储、网络服务及模型调用的边界说明。
+- `/terms/`：产品使用、发布结果与第三方平台相关说明。
 
-### Windows 系统
+平台目录不代表每个平台都有已验证脚本。真实发布需要有效账号和适用于当前页面的脚本；匹配的作品链接、平台回执等业务证据才表示发布成功，无法确认时保留待核实。
 
-- 推荐使用 Chrome 或 Edge 浏览器下载
-- 如使用 Edge 浏览器，请选择"保留"选项完成下载
-- 下载完成后直接安装即可
+官方手册入口为 `https://docs.turbopush.top`。下载区域根据浏览器的系统与架构信息自动推荐并选中安装包，保留手动切换；优先使用 UA Client Hints，无法确认架构或没有对应发布项时保留手动选择。选中版本后请求 `https://tpus.turbopush.top/stable/manifest.json`，从 `payload.installers` 按 `platform`、`arch` 和 `install_kind` 匹配安装程序，将有效的 `size` 字节数按 1 MB = 1,000,000 字节换算为一位小数，显示在下载按钮文字后。点击时重新请求清单，再使用其原始 `url` 和 `filename` 发起下载。安装包链接、大小和版本不写死在页面中；Windows 匹配 `windows_installer`（EXE），macOS 匹配 `macos_dmg`（DMG），Linux 支持 AppImage、便携包、DEB、RPM 和 Arch Linux 包。`payload.releases` 中的更新包不用于官网安装下载；安装程序缺失时提示用户选择其他版本。
 
-### Linux 系统
+**下载服务部署要求：** manifest 响应必须允许官网跨域读取，例如返回 `Access-Control-Allow-Origin: https://www.turbopush.top`；不发送凭据的公开清单也可以返回 `*`。本地联调需允许相应 localhost 来源。2026-12-01 检查时，该接口尚未返回 CORS 许可，需要在下载域名的源站或 CDN 配置，并清理已有缓存。本项目为静态导出，不能通过运行时 Next.js API 路由代理；`no-cors` 也无法读取 JSON。安装包服务应返回附件下载响应头（`Content-Disposition: attachment`）或合适的二进制 MIME，避免浏览器直接打开文件。请求失败时页面提供重试及安装指南入口。
 
-提供deb 和AppImage，请自行选择对应版本。
+macOS 的 Apple 芯片版和 Intel 版均会在下载前展示首次安装提示：先将 `Tpus.app` 放入「应用程序」，再在终端执行 `sudo xattr -rd com.apple.quarantine "/Applications/Tpus.app"`，按终端提示输入管理员密码并重新打开应用。提示支持一键复制与手动复制、Escape 关闭及焦点恢复；点击「继续下载」后才重新获取清单并开始下载。网页不收集密码，也不会执行终端命令。
 
-> **声明**：出现安全提示并非程序存在问题，仅因未使用官方证书签名所致。
+## 视觉与动画设计
 
-## 📊 项目脚本
+主色采用主程序浅色主题的 `hsl(220 70% 40%)`，即 `#1f4ead`，配合白色与浅蓝背景。标志直接复用产品资产，布局与官网组件重新设计。
+
+| 区域       | 动画目的                           | 实现与移动端策略                                                              |
+| ---------- | ---------------------------------- | ----------------------------------------------------------------------------- |
+| Hero       | 从标题到工作台建立注意力顺序       | GSAP 标签时间轴编排文字裁切、工作台空间归位与光场；首屏内容服务端输出         |
+| 产品体验   | 解释内容整理与复用                 | 文字分句入场、路径进度；不逐卡片重复淡入                                      |
+| 发布工作流 | 展示录制、复用、结果核验的因果关系 | 桌面 ScrollTrigger 编排三个阶段；小于 1024px 不固定滚动，可直接选择步骤       |
+| AI 与知识  | 说明内容来源与所选模型的关系       | Magic UI Animated Beam 进入视口后有限播放；移动端与减少动态模式保留静态连接图 |
+| 工作台演示 | 响应用户选择并解释产品用途         | Motion 驱动文章／图文／视频切换、平台选择与只读流程预览；不会实际发布         |
+| 导航与内页 | 维持操作连续性                     | 轻量页面入场、按钮按压、移动菜单 Escape／焦点恢复与背景 inert                 |
+
+没有引入 Three.js、React Three Fiber 或视频背景。空间感来自 CSS 图层和 transform，避免为装饰增加 WebGL 依赖。
+
+所有动效尊重 `prefers-reduced-motion`；导航中也提供暂停动效按钮。GSAP 上下文、ScrollTrigger 与 ResizeObserver 会在卸载或断点改变时清理。正文、导航、指南与原生 FAQ 在关闭 JavaScript 时仍可阅读和使用。
+
+## SEO 与缓存
+
+- 页面静态输出标题、描述、唯一 H1、canonical 和分享卡片。
+- 根布局仅输出一份 WebSite／Organization／SoftwareApplication 图；首页单独输出与可见问答共用数据的 FAQPage。
+- sitemap 仅列出四个实际页面，不使用锚点页面或伪造更新时间。
+- 不输出虚构评分、库存、免费价格或不存在的搜索入口。
+- `public/sw.js` 仅负责退役本站旧版缓存，避免旧离线页面覆盖新版官网；新版不注册额外离线缓存。
+
+## 验证命令
 
 ```bash
-# 开发服务器
-npm run dev
-
-# 构建项目
-npm run build
-
-# 启动生产服务器
-npm run start
-
-# 代码检查
+npm run typecheck
 npm run lint
-
-# 代码格式化
-npm run format
-
-# SEO 检查
+npm run test:coverage
+npm run build
 npm run seo:check
 ```
 
-## 📄 开源协议
+在生产预览服务运行时执行浏览器测试：
 
-本项目基于 [MIT License](LICENSE) 开源协议。
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101 npm run test:e2e
+```
 
-## 🔗 相关链接
+未设置 `PLAYWRIGHT_BASE_URL` 时，Playwright 会在 3100 端口启动开发服务。首次使用可按 Playwright 的提示安装浏览器。
 
-- [官方网站](https://www.turbopush.top)
-- [下载页面](https://www.turbopush.top/#download)
-- [使用指南](https://www.turbopush.top/#guide)
-- [联系我们](https://www.turbopush.top/#contact)
-- [doocs md 编辑器](https://github.com/doocs/md) - 感谢开源项目支持
+测试覆盖产品事实与链接、SEO、内容切换与键盘操作、平台选择、移动菜单焦点与滚动恢复、原生 FAQ、不同视口溢出、减少动态模式和关闭 JavaScript。覆盖率门槛对数据、SEO 与交互核心的语句、分支、函数和行均为 80%。
 
-## 📞 联系我们
+浏览器截图与验收产物放在被 Git 忽略的 `artifacts/`、`test-results/` 和 `playwright-report/`，不会进入静态产物。
 
-如有问题或建议，欢迎通过以下方式联系：
+## 代码位置
 
-- 官方网站：[https://www.turbopush.top](https://www.turbopush.top/#contact)
-- kube.call@gmail.com
+- `src/app/`：静态路由、根布局、页面过渡及样式入口。
+- `src/components/site/`：官网区域与可交互演示。
+- `src/styles/`：按职责拆分的全局样式与响应式规则。
+- `src/components/magicui/`：Magic UI 组件及上游 MIT 许可证。
+- `src/lib/site-content.ts`：产品文案、链接、流程和问答事实源。
+- `src/lib/metadata.ts`：页面元数据和结构化数据生成。
+- `scripts/seo-check.js`：本地静态产物检查器。
+- `tests/`：单元、集成与真实浏览器测试。
 
----
+## 素材与许可
 
-<div align="center">
+产品标志来自 Tpus 产品仓库。工作台为明确标注的可交互流程演示，不是假装真实发布的结果截图。页面未使用虚构用户评价或外部人物照片。
 
-**让创作更高效，让发布更简单**
-
-Made with ❤️ by TurboPush Team
-
-</div>
+字体 Manrope 使用 SIL Open Font License，许可位于 `public/fonts/OFL.txt`。Magic UI Animated Beam 按上游注册表组件复用，保留 API 与 MIT 许可，改用轻量 Motion 入口。网站其余许可见 `LICENSE`。
