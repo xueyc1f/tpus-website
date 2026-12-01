@@ -1,110 +1,146 @@
-# Tpus 产品官网
+# Tpus 官网
 
-Tpus 的内容与多平台发布工作台官网，使用 Next.js 15 App Router、React 19、TypeScript 和 Tailwind CSS 4，产出可独立部署的静态页面。
+`tpus-website` 是 Tpus 的产品介绍与下载网站，面向需要整理内容、管理账号和复用发布流程的创作者与运营人员。官网提供产品说明、交互演示、使用指南和安装包入口，使用 Next.js App Router、React、TypeScript、Tailwind CSS、GSAP 与 Motion 构建，输出可独立部署的静态文件。
 
-产品能力以 `../tpus-project/README.md` 和当前操作手册为依据。官网不依赖兄弟仓库运行，也不修改桌面产品与其操作手册。
+Tpus 产品本身在 `xueyc1f/tpus-project` 仓库维护，提供桌面应用和 HTTP 服务端，两种运行方式共用业务服务。官网的开发、构建与部署可以独立完成；这里的工作台演示使用预设数据，不会访问产品账号或执行发布任务。
 
-## 本地运行
+| 入口           | 地址                                              |
+| -------------- | ------------------------------------------------- |
+| 产品官网       | `https://www.turbopush.top`                       |
+| 用户操作手册   | `https://docs.turbopush.top`                      |
+| 产品源码       | `https://github.com/xueyc1f/tpus-project`         |
+| 稳定版下载清单 | `https://tpus.turbopush.top/stable/manifest.json` |
 
-使用 Node.js 22.22+ LTS 或更新的 LTS 版本。
+## 产品范围
+
+Tpus 将文章、图文、视频、知识素材、平台账号、发布脚本和执行记录放在一个工作空间中。知识库支持资料导入、RSS/Atom 订阅和语义检索；配置相应模型后，可使用 AI 辅助创作。发布通过受管理浏览器录制、测试和回放脚本完成。
+
+说明产品能力时，需要保持以下边界：
+
+- 平台目录用于管理发布目标。实际发布需要已登录账号和适用于当前页面的脚本，平台页面变化后应重新检查与测试。
+- 任务接纳、步骤结束与发布成功是不同阶段。只有匹配的作品链接、平台回执等业务证据才能确认成功；无法确认的结果保留为待核实。
+- 产品业务界面需要登录 Tpus 账号，部分能力需要 VIP 权限。内容和配置主要保存在本地，产品登录、平台发布、订阅获取及模型调用分别访问对应服务。
+- 平台作品采集和互动指标统计不属于当前产品范围。官网演示和文案不应承诺这些能力，也不应将演示数据作为真实发布结果。
+
+安装、浏览器配置、模型配置和第一次发布的具体步骤由操作手册维护。
+
+## 本地开发
+
+使用 Node.js 22.22.0 或更新的受支持版本，以及 npm。按提交的锁文件安装依赖：
 
 ```bash
 npm ci
 npm run dev
 ```
 
-开发入口为 `http://localhost:3000`。需要指定端口时：
+默认地址为 `http://localhost:3000`。需要指定监听地址或端口时：
 
 ```bash
 npm run dev -- --hostname 127.0.0.1 --port 3100
 ```
 
-## 构建与静态预览
+## 静态构建与部署
 
 ```bash
 npm run build
-npm run preview
+npm run start
 ```
 
-生产文件位于 `out/`，预览地址为 `http://localhost:3101`；`npm start` 通过静态服务器在 3000 端口提供相同产物。构建期间无需下载外部字体，Manrope 字体与许可证已保存在 `public/fonts/`。
+`npm run build` 将页面导出到 `out/`，`npm run start` 在 `http://localhost:3000` 提供这些静态文件。**修改源码后，必须重新构建，`npm run start` 才会展示新的页面和动画。** 开发中需要热更新时使用 `npm run dev`。
 
-`out/` 可部署到支持目录索引的静态托管平台。保留尾斜杠及各目录的 `index.html`，不要把 JS、CSS 或字体请求改写成 HTML。安全响应头应在实际托管平台配置。
+也可以执行 `npm run preview`，在 `http://localhost:3101` 预览同一份 `out/` 产物。构建使用本地字体文件，无需从外部字体服务下载资源。
 
-## 页面与产品事实
+部署时上传 `out/`，保留目录结构、尾斜杠和各路由下的 `index.html`。托管服务需要支持目录索引，并正确返回 JavaScript、CSS、字体等静态文件；不要将这些请求统一改写为 HTML。安全响应头由实际托管平台配置。官网没有运行时 Node.js 业务服务，不能依赖 Next.js API 路由代理下载清单。
 
-- `/`：产品体验、发布流程、AI 与知识连接、FAQ、安装入口。
-- `/guide/`：首次使用与第一次发布的步骤和官方手册入口。
-- `/privacy/`：官网与产品本地存储、网络服务及模型调用的边界说明。
-- `/terms/`：产品使用、发布结果与第三方平台相关说明。
+## 页面与交互
 
-平台目录不代表每个平台都有已验证脚本。真实发布需要有效账号和适用于当前页面的脚本；匹配的作品链接、平台回执等业务证据才表示发布成功，无法确认时保留待核实。
+| 路由        | 内容                                                             |
+| ----------- | ---------------------------------------------------------------- |
+| `/`         | 工作台演示、内容与脚本介绍、发布流程、知识库与 AI、FAQ、安装下载 |
+| `/guide/`   | 从准备内容到第一次发布的说明及操作手册入口                       |
+| `/privacy/` | 官网与产品的数据存储、网络连接及模型调用说明                     |
+| `/terms/`   | 官网展示、产品使用及第三方平台相关说明                           |
 
-官方手册入口为 `https://docs.turbopush.top`。下载区域根据浏览器的系统与架构信息自动推荐并选中安装包，保留手动切换；优先使用 UA Client Hints，无法确认架构或没有对应发布项时保留手动选择。选中版本后请求 `https://tpus.turbopush.top/stable/manifest.json`，从 `payload.installers` 按 `platform`、`arch` 和 `install_kind` 匹配安装程序，将有效的 `size` 字节数按 1 MB = 1,000,000 字节换算为一位小数，显示在下载按钮文字后。点击时重新请求清单，再使用其原始 `url` 和 `filename` 发起下载。安装包链接、大小和版本不写死在页面中；Windows 匹配 `windows_installer`（EXE），macOS 匹配 `macos_dmg`（DMG），Linux 支持 AppImage、便携包、DEB、RPM 和 Arch Linux 包。`payload.releases` 中的更新包不用于官网安装下载；安装程序缺失时提示用户选择其他版本。
+工作台演示支持内容类型和目标选择，发布预览始终保持只读。FAQ 的全部回答默认可见，并与首页 `FAQPage` 结构化数据共用内容。移动导航、下载提示和联系二维码支持键盘操作；正文、指南入口和 FAQ 在关闭 JavaScript 时仍可阅读。
 
-**下载服务部署要求：** manifest 响应必须允许官网跨域读取，例如返回 `Access-Control-Allow-Origin: https://www.turbopush.top`；不发送凭据的公开清单也可以返回 `*`。本地联调需允许相应 localhost 来源。2026-12-01 检查时，该接口尚未返回 CORS 许可，需要在下载域名的源站或 CDN 配置，并清理已有缓存。本项目为静态导出，不能通过运行时 Next.js API 路由代理；`no-cors` 也无法读取 JSON。安装包服务应返回附件下载响应头（`Content-Disposition: attachment`）或合适的二进制 MIME，避免浏览器直接打开文件。请求失败时页面提供重试及安装指南入口。
+首页使用 GSAP、Motion 和 SVG/CSS 动画展示内容关系与发布步骤。动态效果遵循 `prefers-reduced-motion`，导航提供暂停动效开关；知识连接图由官网自己的 SVG 路径与样式实现。
 
-macOS 的 Apple 芯片版和 Intel 版均会在下载前展示首次安装提示：先将 `Tpus.app` 放入「应用程序」，再在终端执行 `sudo xattr -rd com.apple.quarantine "/Applications/Tpus.app"`，按终端提示输入管理员密码并重新打开应用。提示支持一键复制与手动复制、Escape 关闭及焦点恢复；点击「继续下载」后才重新获取清单并开始下载。网页不收集密码，也不会执行终端命令。
+各页面静态输出标题、描述、canonical 和分享元数据，`/robots.txt` 与 `/sitemap.xml` 随构建导出。站点地址、手册链接、产品文案和问答集中在 `src/lib/site-content.ts`。更改域名时还需同步检查 SEO 配置、静态跳转页和下载服务的允许来源。
 
-## 视觉与动画设计
+`public/privacy.html`、`public/terms.html` 保留旧链接到新页面的跳转；站点验证文件继续供搜索引擎读取。`public/sw.js` 用于退役本站旧缓存，避免旧离线页面覆盖新官网，当前页面不注册新的离线缓存。
 
-主色采用主程序浅色主题的 `hsl(220 70% 40%)`，即 `#1f4ead`，配合白色与浅蓝背景。标志直接复用产品资产，布局与官网组件重新设计。
+## 安装包下载
 
-| 区域       | 动画目的                           | 实现与移动端策略                                                              |
-| ---------- | ---------------------------------- | ----------------------------------------------------------------------------- |
-| Hero       | 从标题到工作台建立注意力顺序       | GSAP 标签时间轴编排文字裁切、工作台空间归位与光场；首屏内容服务端输出         |
-| 产品体验   | 解释内容整理与复用                 | 文字分句入场、路径进度；不逐卡片重复淡入                                      |
-| 发布工作流 | 展示录制、复用、结果核验的因果关系 | 桌面 ScrollTrigger 编排三个阶段；小于 1024px 不固定滚动，可直接选择步骤       |
-| AI 与知识  | 说明内容来源与所选模型的关系       | Magic UI Animated Beam 进入视口后有限播放；移动端与减少动态模式保留静态连接图 |
-| 工作台演示 | 响应用户选择并解释产品用途         | Motion 驱动文章／图文／视频切换、平台选择与只读流程预览；不会实际发布         |
-| 导航与内页 | 维持操作连续性                     | 轻量页面入场、按钮按压、移动菜单 Escape／焦点恢复与背景 inert                 |
+下载逻辑位于 `src/lib/downloads.ts`。页面通过浏览器系统与架构信息推荐安装包，也允许手动选择；不能可靠识别时保留手动选择。
 
-没有引入 Three.js、React Three Fiber 或视频背景。空间感来自 CSS 图层和 transform，避免为装饰增加 WebGL 依赖。
+选中版本后，页面请求稳定版清单，从 **`payload.installers`** 按 `platform`、`arch` 和 `install_kind` 精确匹配安装程序：
 
-所有动效尊重 `prefers-reduced-motion`；导航中也提供暂停动效按钮。GSAP 上下文、ScrollTrigger 与 ResizeObserver 会在卸载或断点改变时清理。正文、导航、指南与原生 FAQ 在关闭 JavaScript 时仍可阅读和使用。
+| 平台    | 架构             | `install_kind`                                                             |
+| ------- | ---------------- | -------------------------------------------------------------------------- |
+| Windows | `amd64`          | `windows_installer`                                                        |
+| macOS   | `arm64`、`amd64` | `macos_dmg`                                                                |
+| Linux   | `amd64`          | `linux_appimage`、`linux_portable`、`linux_deb`、`linux_rpm`、`linux_arch` |
 
-## SEO 与缓存
+页面使用匹配项的原始 `url`、`filename` 和有效 `size`。大小按 1 MB = 1,000,000 字节显示；安装包地址、版本和大小不写死在页面中。点击下载时会重新读取清单，使用无缓存请求且不发送跨域凭据。`payload.releases` 中的应用更新包不用于首次安装，也不会在安装程序缺失时作为替代下载。
 
-- 页面静态输出标题、描述、唯一 H1、canonical 和分享卡片。
-- 根布局仅输出一份 WebSite／Organization／SoftwareApplication 图；首页单独输出与可见问答共用数据的 FAQPage。
-- sitemap 仅列出四个实际页面，不使用锚点页面或伪造更新时间。
-- 不输出虚构评分、库存、免费价格或不存在的搜索入口。
-- `public/sw.js` 仅负责退役本站旧版缓存，避免旧离线页面覆盖新版官网；新版不注册额外离线缓存。
+macOS 下载前会展示首次安装提示，支持复制安装说明中的命令、取消和键盘关闭；点击「继续下载」后再请求清单并发起下载。清单请求失败时，页面提供错误提示、重试和安装指南入口。
 
-## 验证命令
+下载服务需要满足以下部署条件：
+
+- 清单响应允许浏览器跨域读取。可返回 `Access-Control-Allow-Origin: https://www.turbopush.top`；不使用凭据的公开清单也可配置为 `*`。本地联调时须允许实际使用的 localhost 或回环地址来源。
+- 下载域名的源站与 CDN 应一致返回正确的 CORS 响应头。调整后检查实际浏览器请求和缓存结果；`no-cors` 无法让页面读取 JSON。
+- 安装包链接使用 HTTPS。文件服务应返回合适的二进制 MIME，并通过 `Content-Disposition: attachment` 指定附件下载行为。
+
+## 检查与测试
 
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run test:coverage
 npm run build
 npm run seo:check
 ```
 
-在生产预览服务运行时执行浏览器测试：
+`seo:check` 检查 `out/` 中的静态页面，因此需先构建。Vitest 与 Testing Library 覆盖产品文案、下载清单匹配、系统推荐、下载交互、键盘操作、联系提示及 SEO 检查逻辑。覆盖率门槛对 `vitest.config.mts` 列出的核心文件生效：语句、分支、函数和行均为 80%，不是整个产品仓库的覆盖率声明。
+
+浏览器测试使用 Playwright。首次运行前安装所需浏览器：
+
+```bash
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+默认由 Playwright 在 3100 端口启动或复用开发服务。验证构建产物时，先在一个终端运行 `npm run preview`，再在另一个终端执行：
 
 ```bash
 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101 npm run test:e2e
 ```
 
-未设置 `PLAYWRIGHT_BASE_URL` 时，Playwright 会在 3100 端口启动开发服务。首次使用可按 Playwright 的提示安装浏览器。
+上述环境变量写法适用于 Bash/Zsh。浏览器测试覆盖页面元数据、导航与焦点、默认可见的 FAQ、安装包下载、macOS 提示、不同视口、减少动态效果和无 JavaScript 阅读。下载测试使用模拟清单与文件响应，不能代替线上下载域名的 CORS 和实际安装包检查。
 
-测试覆盖产品事实与链接、SEO、内容切换与键盘操作、平台选择、移动菜单焦点与滚动恢复、原生 FAQ、不同视口溢出、减少动态模式和关闭 JavaScript。覆盖率门槛对数据、SEO 与交互核心的语句、分支、函数和行均为 80%。
+`coverage/`、`artifacts/`、`test-results/` 与 `playwright-report/` 用于本地验证产物，已由 Git 忽略。
 
-浏览器截图与验收产物放在被 Git 忽略的 `artifacts/`、`test-results/` 和 `playwright-report/`，不会进入静态产物。
+## 目录
 
-## 代码位置
-
-- `src/app/`：静态路由、根布局、页面过渡及样式入口。
-- `src/components/site/`：官网区域与可交互演示。
-- `src/styles/`：按职责拆分的全局样式与响应式规则。
-- `src/components/magicui/`：Magic UI 组件及上游 MIT 许可证。
-- `src/lib/site-content.ts`：产品文案、链接、流程和问答事实源。
-- `src/lib/metadata.ts`：页面元数据和结构化数据生成。
-- `scripts/seo-check.js`：本地静态产物检查器。
-- `tests/`：单元、集成与真实浏览器测试。
+```text
+src/
+├── app/                    # 静态页面、根布局、路由元数据与样式入口
+├── components/
+│   ├── site/               # 官网区域、演示、导航、下载及安装提示
+│   └── seo/                # 结构化数据输出
+├── lib/                    # 产品文案、下载解析、平台识别与 SEO 配置
+└── styles/                 # 全局样式、区域样式与响应式规则
+public/                     # 标志、产品图片、字体、备案及站点验证资源
+scripts/seo-check.js         # 静态产物 SEO 检查
+tests/                      # 单元、组件交互与浏览器测试
+next.config.ts              # 静态导出与构建配置
+vitest.config.mts            # 单元测试与覆盖率范围
+playwright.config.ts        # 浏览器项目、服务地址与验收配置
+```
 
 ## 素材与许可
 
-产品标志来自 Tpus 产品仓库。工作台为明确标注的可交互流程演示，不是假装真实发布的结果截图。页面未使用虚构用户评价或外部人物照片。
+`public/tpus.svg` 为 Tpus 产品标志，`public/product/` 保存官网展示的产品界面图片。首屏交互工作台由官网组件绘制，使用演示内容。更新产品素材时应与当前产品界面及操作手册保持一致，避免使用真实用户的账号、内容或凭据。
 
-字体 Manrope 使用 SIL Open Font License，许可位于 `public/fonts/OFL.txt`。Magic UI Animated Beam 按上游注册表组件复用，保留 API 与 MIT 许可，改用轻量 Motion 入口。网站其余许可见 `LICENSE`。
+Manrope 字体随站点分发，采用 SIL Open Font License，许可位于 `public/fonts/OFL.txt`。官网代码许可见根目录 `LICENSE`；第三方依赖遵循各自许可证。官网的代码许可不自动覆盖 Tpus 产品仓库或产品标志等素材，产品使用与分发许可应以对应仓库和随附文件为准。

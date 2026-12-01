@@ -1,0 +1,2010 @@
+{
+ "start": "2026-11-30T15:12:49.945Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 2,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-11-30T15:37:15.098Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T16:45:13.779Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 53,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:3101",
+  "root": null,
+  "kind": "software",
+  "category": "内容与多平台发布工作台",
+  "primary": "阅读安装指南",
+  "rounds": 3,
+  "start": "2026-11-30T15:12:49.945Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "c89b961c2dc89ac6:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "c89b961c2dc89ac6",
+ "page": "http://127.0.0.1:3101",
+ "found": {
+  "fails": [
+   {
+    "check": "spill",
+    "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+    "msg": "runs 159px past the right edge of the panel it sits on (div.hero-workspace > div.workspace-demo > div.demo-app > div.demo-editor-shell)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+    "msg": "lies over the text \"演示预览， 不会提交内容。\" (div.demo-publish-note > span)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle",
+    "msg": "lies over the text \"03 / 03\" (div.hero-card-heading > span.hero-step-count)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > section.hero-section \"内容与多平台 发布工作台\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main-content > section.hero-section \"内容与多平台 发布工作台\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#download \"安装指南 与系统要求\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#download \"安装指南 与系统要求\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "div.site-container.wrap > div.hero-copy > div.hero-actions.hero-copy-detail > a.button.button-primary \"阅读安装指南\"",
+    "msg": "one button style (soft, fill #1f4ead) in 2 heights: 31, 52px (\"阅读安装指南\" 52px, \"预览发布流程\" 31px)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.hero-copy > div.hero-actions.hero-copy-detail > a.button.button-primary \"阅读安装指南\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#download-title \"安装指南 与系统要求\"",
+    "msg": "h2 headings in 4 sizes, 48px (\"常见问题\") to 64px (x1.33)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h2#download-title \"安装指南 与系统要求\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section#workflow > div.site-container.wrap > div.workflow_workflowHeading__JfUPZ > p \"在受管理的浏览器中录制一次操作。 下一次选择内容、账号和脚本，再检查执行结果。 \"",
+    "msg": "a caption, label or muted line in #5b7191 on #edf3fc reads 4.47:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section#workflow > div.site-container.wrap > div.workflow_workflowHeading__JfUPZ > p \"在受管理的浏览器中录制一次操作。 下一次选择内容、账号和脚本，再检查执行结果。 \""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "li:nth-of-type(2) > button > span:nth-of-type(2) > span.workflow_stepDescription__bwIOe \"选择内容、目标账号、适用脚本与变量预设。不同账号可受限并发，同一账号按顺序执行。\"",
+    "msg": "a caption, label or muted line in #5f7391 on #edf3fc reads 4.33:1 (needs 4.5:1); 2 like it, like \"用匹配的作品链接或平台回执确认结果。证据不足\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "li:nth-of-type(2) > button > span:nth-of-type(2) > span.workflow_stepDescription__bwIOe \"选择内容、目标账号、适用脚本与变量预设。不同账号可受限并发，同一账号按顺序执行。\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn > span \"执行完成与发布成功分开记录。\"",
+    "msg": "a caption, label or muted line in #607694 on #edf3fc reads 4.17:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn > span \"执行完成与发布成功分开记录。\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "footer.site-footer > div.site-container > div.footer-bottom > p \"© 2026 Tpus.\"",
+    "msg": "a caption, label or muted line in #5d7494 on #edf3ff reads 4.3:1 (needs 4.5:1); 4 like it, like \"蜀ICP备2025159691号\", \"川公网安备51010702043662号\", \"返回首页 ↑\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "footer.site-footer > div.site-container > div.footer-bottom > p \"© 2026 Tpus.\""
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual",
+    "msg": "1 [data-moment] mark that never runs: cursor-spotlight on main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual (assets/moments/cursor-spotlight/moment.js was never loaded); a moment is judged as one only when it runs",
+    "fix": "load assets/moments/moments.js (system.js does it for a page with [data-moment]) and keep the dealt id, or take the data-moment mark off the section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual"
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#experience \"内容、素材与账号\"",
+    "msg": "the section is 1001px tall (1.11 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1800px) shows 23px of it and 799px of the next section, its heading \"可复用的发布流程\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#experience \"内容、素材与账号\""
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".focus\\:outline-none:focus",
+    "msg": "\".focus\\:outline-none:focus\" in e490053e9e3e71b0.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".focus\\:outline-none:focus"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".focus-visible\\:outline-none:focus-visible",
+    "msg": "\".focus-visible\\:outline-none:focus-visible\" in e490053e9e3e71b0.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".focus-visible\\:outline-none:focus-visible"
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section#experience > div.site-container.wrap > a.text-link.capabilities_featureMore__iGrfq \"在使用手册中查看全部能力\"",
+    "msg": "Tab stop 20, a \"在使用手册中查看全部能力\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section#experience > div.site-container.wrap > a.text-link.capabilities_featureMore__iGrfq \"在使用手册中查看全部能力\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li.workflow_stepActive__tZt1K:nth-of-type(1) > button \"查看第 1 步：录制一次发布流程\"",
+    "msg": "Tab stop 21, button \"查看第 1 步：录制一次发布流程\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li.workflow_stepActive__tZt1K:nth-of-type(1) > button \"查看第 1 步：录制一次发布流程\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(2) > button \"查看第 2 步：选择内容、账号和脚本\"",
+    "msg": "Tab stop 22, button \"查看第 2 步：选择内容、账号和脚本\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(2) > button \"查看第 2 步：选择内容、账号和脚本\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(3) > button \"查看第 3 步：核对作品链接与回执\"",
+    "msg": "Tab stop 23, button \"查看第 3 步：核对作品链接与回执\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(3) > button \"查看第 3 步：核对作品链接与回执\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main-content > section.hero-section > div.site-container.hero-bottom > a.hero-scroll \"查看内容工作台\"",
+    "msg": "\"查看内容工作台\" ends at 877px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main-content > section.hero-section > div.site-container.hero-bottom > a.hero-scroll \"查看内容工作台\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\"",
+    "msg": "the section is 425px tall (0.5 screens), 475px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#faq \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\"",
+    "msg": "the section is 664px tall (0.7 screens), 237px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#faq \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\"",
+    "msg": "the section is 701px tall (0.8 screens), 199px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平\", \"知识库与 AI 创作导入文本、网页与 RSS/A\", \"让流程记住重复可复用的发布流程在受管理的浏览器中\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#intelligence \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\"",
+    "msg": "the section starts at 2859px, 159px below the screen grid (3 x 900px): sections start on whole screens (and 2 more like it: \"让流程记住重复可复用的发布流程在受管理的浏览器中\", \"常见问题先了解平台脚本、发布确认与数据处理方式。\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#intelligence \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#workflow \"让流程记住重复可复用的发布流程在受管理的浏览器中录制一次操作。下一次选择内容、账\"",
+    "msg": "the section's content does not fit it: its lowest content ends 920px below its top, past 886px (the section less 72px of bottom padding) (and 1 more like it: \"Tpus.安装指南与系统要求阅读安装指南 阅读完\") (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#workflow \"让流程记住重复可复用的发布流程在受管理的浏览器中录制一次操作。下一次选择内容、账\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#experience > div.site-container.wrap > div.capabilities_platformIntro__msJUt \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平台\"",
+    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#experience > div.site-container.wrap > div.capabilities_platformIntro__msJUt \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平台\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn \"执行完成与发布成功分开记录。查看知识库与 AI\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn \"执行完成与发布成功分开记录。查看知识库与 AI\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ \"知识库原文与检索索引分别保存。模型调用会向你选择的服务发送相关内容。部分 AI \"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 1 more like it: \"macOSWindowsLinux首次使用可从安\") (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ \"知识库原文与检索索引分别保存。模型调用会向你选择的服务发送相关内容。部分 AI \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#download-title \"安装指南与系统要求\"",
+    "msg": "the screen at scroll 4322px (the top of section 6) shows 347px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#download-title \"安装指南与系统要求\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\"",
+    "msg": "the screen at scroll 3659px (the top of section 5) shows 237px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\"",
+    "msg": "the content of section 7 runs 66px from the left and 80px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; 66 and 80px are not one margin (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip-link \"跳至主要内容\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip-link \"跳至主要内容\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.site-header \"Tpus.内容工作台发布流程知识库与 AI常见问题使用指南阅读安装指南 01内容\"",
+    "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 6 more like it: \"内容与多平台发布工作台面向内容创作者和运营人员，\", \"内容与素材，集中管理。使用手册 阅读安装指南 联\", \"查看内容工作台从内容整理，到核验发布结果。\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.site-header \"Tpus.内容工作台发布流程知识库与 AI常见问题使用指南阅读安装指南 01内容\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示01 / 03选择账号和脚本\"",
+    "msg": "a box runs 1075-1375px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示01 / 03选择账号和脚本\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\"",
+    "msg": "\"暂停流程演示动画\" runs 1335-1367px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (and 1 more like it: \"暂停流程演示动画\") (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#download > div.site-container > div.closing-sections_downloadTop__wml__ > span.closing-sections_downloadMark__I6XoY \"Tpus.\"",
+    "msg": "1 text block starts on a left line at x 1321, 1241px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#download > div.site-container > div.closing-sections_downloadTop__wml__ > span.closing-sections_downloadMark__I6XoY \"Tpus.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > p \"当前可用安装包与安装步骤以官方操作手册为准。\"",
+    "msg": "1 text block starts on a left line at x 1118, 1038px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (and 3 more like it: x 851, x 106, x 94) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > p \"当前可用安装包与安装步骤以官方操作手册为准。\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.site-footer > div.site-container > div.footer-bottom \"© 2026 Tpus.蜀ICP备2025159691号川公网安备5101070\"",
+    "msg": "a box over half the container wide runs 80-1360px, not on the container's lines at 66-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.site-footer > div.site-container > div.footer-bottom \"© 2026 Tpus.蜀ICP备2025159691号川公网安备5101070\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#experience > div.site-container.wrap > div.capabilities_capabilityGrid__lq4dq \"内容编辑文章、图文与视频统一管理文章、图文与视频，并使用 Markdown 编辑\"",
+    "msg": "a row of 3 items: its items are 356/370/361px tall, not one height (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#experience > div.site-container.wrap > div.capabilities_capabilityGrid__lq4dq \"内容编辑文章、图文与视频统一管理文章、图文与视频，并使用 Markdown 编辑\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\"",
+    "msg": "\"暂停流程演示动画\" ends at 1367px, past the container's right line at 1360px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.hero-section > div.site-container.wrap \"内容与多平台发布工作台面向内容创作者和运营人员，管理文章、图文、视频三类内容，并\"",
+    "msg": "the two columns of the split start 31px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.hero-section > div.site-container.wrap \"内容与多平台发布工作台面向内容创作者和运营人员，管理文章、图文、视频三类内容，并\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#download > div.site-container > div.closing-sections_downloadGrid__1MBXA \"安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以官方操作手\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 1020, the first split's at 623; its right column starts at x 1020, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#download > div.site-container > div.closing-sections_downloadGrid__1MBXA \"安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以官方操作手\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#faq > div.site-container.wrap \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 653, the first split's at 623; its right column starts at x 653, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#faq > div.site-container.wrap \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceHeading__gD0Da \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 851, the first split's at 623; its right column starts at x 851, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (and 1 more like it: \"内容与多平台发布工作台面向内容创作者和运营人员，\") (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceHeading__gD0Da \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\"",
+    "msg": "lies over the text \"留一点时间观察，留一个空间写作。 让好内容，从这里出发。\" (div.demo-article > p:nth-of-type(3))",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+    "msg": "the card div.hero-visual > div.hero-visual-tag lies over the button \"预览发布流程\" (182x17px of it)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle",
+    "msg": "a 30x30px tap target: 0px from the next one (\"预览发布流程\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > a.button.button-dark \"阅读安装指南\"",
+    "msg": "one button style (soft, fill #1f4ead) in 3 heights: 40, 44, 52px (\"阅读安装指南\" 52px, \"预览发布流程\" 40px)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > a.button.button-dark \"阅读安装指南\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#workflow-title \"可复用的发布流程\"",
+    "msg": "an h2 at 38px, as large as the h1 (36.7px) or larger",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h2#workflow-title \"可复用的发布流程\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 > h3 \"文章、图文与视频\"",
+    "msg": "h3 headings in 3 sizes, 13px (\"你配置的模型\") to 18px (x1.38)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 > h3 \"文章、图文与视频\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ > p:nth-of-type(2) > span \"模型调用会向你选择的服务发送相关内容。部分 AI 创作能力需要会员权限。\"",
+    "msg": "left edge at 44px, 24px off the page margin at 20px (57 elements, like p:nth-of-type(1))",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ > p:nth-of-type(2) > span \"模型调用会向你选择的服务发送相关内容。部分 AI 创作能力需要会员权限。\""
+    ]
+   },
+   {
+    "check": "menu-toggle",
+    "where": "header.site-header > div.site-container.header-inner > div.header-actions > button.motion-toggle:nth-of-type(1) \"暂停动态效果\"",
+    "msg": "the menu button (\"暂停动态效果\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+    "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "menu-toggle"
+    ],
+    "wheres": [
+     "header.site-header > div.site-container.header-inner > div.header-actions > button.motion-toggle:nth-of-type(1) \"暂停动态效果\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 02 / 03 复用已测试流程\"",
+    "msg": "the card div.hero-visual > div.hero-visual-tag lies over the button \"预览发布流程\" (182x17px of it)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 02 / 03 复用已测试流程\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "caption",
+    "where": "div.site-container.wrap > div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 \"内容编辑 文章、图文与视频 统一管理文章、图文与视频，并使用 Markdown \"",
+    "msg": "2 lines of words sit right under a picture, like \"内容编辑 文章、图文与视频 统一管理文章、图文与视频，并使用 Markdown \": the section's text says it, or the picture speaks for itself",
+    "fix": "no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"内容与多平台 发布工作台\"",
+    "msg": "\"内容与多平台 发布工作台\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#intelligence-title \"知识库与 AI 创作\"",
+    "msg": "\"知识库与 AI 创作\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 > h3 \"文章、图文与视频\"",
+    "msg": "h3 headings in 2 sizes, 15px (\"Tpus 适合什么样的创作者？\") to 19px (x1.27)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "col-edge",
+    "where": "main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual \"Tpus 工作空间 交互演示 T 我的工作空间 工作空间 内容库 知识库 AI \"",
+    "msg": "the second column starts at 5 places: 623px (section.hero-section), 653px (section#faq), 851px (section#intelligence), 1020px (section#download), 1096px (section#workflow)",
+    "fix": "start the second column of every split on the same one or two grid columns",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#intelligence / section#faq",
+    "msg": "263px between these sections, +48% against the median 178px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#download / footer.site-footer",
+    "msg": "117px between these sections, -34% against the median 178px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#download",
+    "msg": "uneven space at the edge of a band: 154px outside its edge, 78px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "header.site-header",
+    "msg": "the nav's links come in 2 sizes (12, 15px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fake-button",
+    "where": "div.site-container.wrap > div.capabilities_platformIntro__msJUt > div.capabilities_platformNames__qSHkQ > span:nth-of-type(1) \"微信公众号\"",
+    "msg": "\"微信公众号\" looks like a button (soft, fill #f8faff, outline #dce4f0, the same look as the page's buttons) but is not a link or a button (5 like it)",
+    "fix": "make it a real link or button, or drop its button look",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\"",
+    "msg": "stands 275px down from the nearest text of its block (\"一个内容， 连接不同的读者。\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "section#faq \"常见问题\"",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"常见问题\" is 664px of the 822px under the nav, and \"安装指南 与系统要求\" shows below it",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ > p:nth-of-type(1) \"知识库原文与检索索引分别保存。\"",
+    "msg": "a muted 12px line of 1 row sits 20px under the drawing (svg): it reads as a caption: \"知识库原文与检索索引分别保存。\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "a.skip-link \"跳至主要内容\"",
+    "msg": "the first Tab stop is \"跳至主要内容\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.site-header > div.site-container.header-inner > div.header-actions > button.menu-trigger",
+    "msg": "the nav is lopsided: its last item ends 10px inside the content's edge (370px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.demo-app > div.demo-editor-shell > div.demo-tabs > button:nth-of-type(1) \"文章\"",
+    "msg": "a 39x40px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\"",
+    "msg": "a 318x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.site-container > div.footer-bottom > div.filing-links > a:nth-of-type(1) \"蜀ICP备2025159691号\"",
+    "msg": "a 81x28px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "footer.site-footer > div.site-container > div.footer-bottom > a.back-top \"返回首页 ↑\"",
+    "msg": "a 47x28px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#workflow-title \"可复用的发布流程\"",
+    "msg": "h2 headings in 4 sizes, 31.2px (\"内容、素材与账号\") to 38px (x1.22)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.capabilities_capabilityGrid__lq4dq > article.capabilities_mediaFeature__AGjmP > div:nth-of-type(1) > img \"content-library.jpg\"",
+    "msg": "the photograph content-library.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "div#workflow-visual \"受管理的浏览器 录制流程 浏览器工作流示意 先把流程走一遍。 文章标题 把灵感写\"",
+    "msg": "4 flat grounds across the page (#f5f8ff section x6, #ffffff band x4, #e1ebfb band, #eaf1fc section): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div > div.demo-article > div.demo-cover > small \"创作笔记\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [
+   "check.mjs could not run (exit 1)"
+  ],
+  "seconds": {
+   "consistency": 108,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "spill",
+   "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+   "msg": "runs 159px past the right edge of the panel it sits on (div.hero-workspace > div.workspace-demo > div.demo-app > div.demo-editor-shell)",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+   "msg": "lies over the text \"演示预览， 不会提交内容。\" (div.demo-publish-note > span)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle",
+   "msg": "lies over the text \"03 / 03\" (div.hero-card-heading > span.hero-step-count)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle"
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#main-content > section.hero-section \"内容与多平台 发布工作台\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main-content > section.hero-section \"内容与多平台 发布工作台\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#download \"安装指南 与系统要求\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#download \"安装指南 与系统要求\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "div.site-container.wrap > div.hero-copy > div.hero-actions.hero-copy-detail > a.button.button-primary \"阅读安装指南\"",
+   "msg": "one button style (soft, fill #1f4ead) in 2 heights: 31, 52px (\"阅读安装指南\" 52px, \"预览发布流程\" 31px)",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.hero-copy > div.hero-actions.hero-copy-detail > a.button.button-primary \"阅读安装指南\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h2#download-title \"安装指南 与系统要求\"",
+   "msg": "h2 headings in 4 sizes, 48px (\"常见问题\") to 64px (x1.33)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h2#download-title \"安装指南 与系统要求\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section#workflow > div.site-container.wrap > div.workflow_workflowHeading__JfUPZ > p \"在受管理的浏览器中录制一次操作。 下一次选择内容、账号和脚本，再检查执行结果。 \"",
+   "msg": "a caption, label or muted line in #5b7191 on #edf3fc reads 4.47:1 (needs 4.5:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section#workflow > div.site-container.wrap > div.workflow_workflowHeading__JfUPZ > p \"在受管理的浏览器中录制一次操作。 下一次选择内容、账号和脚本，再检查执行结果。 \""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "li:nth-of-type(2) > button > span:nth-of-type(2) > span.workflow_stepDescription__bwIOe \"选择内容、目标账号、适用脚本与变量预设。不同账号可受限并发，同一账号按顺序执行。\"",
+   "msg": "a caption, label or muted line in #5f7391 on #edf3fc reads 4.33:1 (needs 4.5:1); 2 like it, like \"用匹配的作品链接或平台回执确认结果。证据不足\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "li:nth-of-type(2) > button > span:nth-of-type(2) > span.workflow_stepDescription__bwIOe \"选择内容、目标账号、适用脚本与变量预设。不同账号可受限并发，同一账号按顺序执行。\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn > span \"执行完成与发布成功分开记录。\"",
+   "msg": "a caption, label or muted line in #607694 on #edf3fc reads 4.17:1 (needs 4.5:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn > span \"执行完成与发布成功分开记录。\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "footer.site-footer > div.site-container > div.footer-bottom > p \"© 2026 Tpus.\"",
+   "msg": "a caption, label or muted line in #5d7494 on #edf3ff reads 4.3:1 (needs 4.5:1); 4 like it, like \"蜀ICP备2025159691号\", \"川公网安备51010702043662号\", \"返回首页 ↑\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "footer.site-footer > div.site-container > div.footer-bottom > p \"© 2026 Tpus.\""
+   ]
+  },
+  {
+   "check": "effect-kind",
+   "where": "main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual",
+   "msg": "1 [data-moment] mark that never runs: cursor-spotlight on main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual (assets/moments/cursor-spotlight/moment.js was never loaded); a moment is judged as one only when it runs",
+   "fix": "load assets/moments/moments.js (system.js does it for a page with [data-moment]) and keep the dealt id, or take the data-moment mark off the section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "main#main-content > section.hero-section > div.site-container.wrap > div.hero-visual"
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#experience \"内容、素材与账号\"",
+   "msg": "the section is 1001px tall (1.11 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1800px) shows 23px of it and 799px of the next section, its heading \"可复用的发布流程\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#experience \"内容、素材与账号\""
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".focus\\:outline-none:focus",
+   "msg": "\".focus\\:outline-none:focus\" in e490053e9e3e71b0.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".focus\\:outline-none:focus"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".focus-visible\\:outline-none:focus-visible",
+   "msg": "\".focus-visible\\:outline-none:focus-visible\" in e490053e9e3e71b0.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".focus-visible\\:outline-none:focus-visible"
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section#experience > div.site-container.wrap > a.text-link.capabilities_featureMore__iGrfq \"在使用手册中查看全部能力\"",
+   "msg": "Tab stop 20, a \"在使用手册中查看全部能力\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section#experience > div.site-container.wrap > a.text-link.capabilities_featureMore__iGrfq \"在使用手册中查看全部能力\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li.workflow_stepActive__tZt1K:nth-of-type(1) > button \"查看第 1 步：录制一次发布流程\"",
+   "msg": "Tab stop 21, button \"查看第 1 步：录制一次发布流程\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li.workflow_stepActive__tZt1K:nth-of-type(1) > button \"查看第 1 步：录制一次发布流程\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(2) > button \"查看第 2 步：选择内容、账号和脚本\"",
+   "msg": "Tab stop 22, button \"查看第 2 步：选择内容、账号和脚本\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(2) > button \"查看第 2 步：选择内容、账号和脚本\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(3) > button \"查看第 3 步：核对作品链接与回执\"",
+   "msg": "Tab stop 23, button \"查看第 3 步：核对作品链接与回执\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.workflow_workflowSteps__2s90B:nth-of-type(1) > ol > li:nth-of-type(3) > button \"查看第 3 步：核对作品链接与回执\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main-content > section.hero-section > div.site-container.hero-bottom > a.hero-scroll \"查看内容工作台\"",
+   "msg": "\"查看内容工作台\" ends at 877px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main-content > section.hero-section > div.site-container.hero-bottom > a.hero-scroll \"查看内容工作台\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\"",
+   "msg": "the section is 425px tall (0.5 screens), 475px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#faq \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\"",
+   "msg": "the section is 664px tall (0.7 screens), 237px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#faq \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\"",
+   "msg": "the section is 701px tall (0.8 screens), 199px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平\", \"知识库与 AI 创作导入文本、网页与 RSS/A\", \"让流程记住重复可复用的发布流程在受管理的浏览器中\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#intelligence \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\"",
+   "msg": "the section starts at 2859px, 159px below the screen grid (3 x 900px): sections start on whole screens (and 2 more like it: \"让流程记住重复可复用的发布流程在受管理的浏览器中\", \"常见问题先了解平台脚本、发布确认与数据处理方式。\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#intelligence \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#workflow \"让流程记住重复可复用的发布流程在受管理的浏览器中录制一次操作。下一次选择内容、账\"",
+   "msg": "the section's content does not fit it: its lowest content ends 920px below its top, past 886px (the section less 72px of bottom padding) (and 1 more like it: \"Tpus.安装指南与系统要求阅读安装指南 阅读完\") (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#workflow \"让流程记住重复可复用的发布流程在受管理的浏览器中录制一次操作。下一次选择内容、账\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#experience > div.site-container.wrap > div.capabilities_platformIntro__msJUt \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平台\"",
+   "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#experience > div.site-container.wrap > div.capabilities_platformIntro__msJUt \"平台目录微信公众号小红书知乎哔哩哔哩更多自定义平台\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn \"执行完成与发布成功分开记录。查看知识库与 AI\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#workflow > div.site-container.wrap > div.workflow_workflowBottom__4Boxn \"执行完成与发布成功分开记录。查看知识库与 AI\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ \"知识库原文与检索索引分别保存。模型调用会向你选择的服务发送相关内容。部分 AI \"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 1 more like it: \"macOSWindowsLinux首次使用可从安\") (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ \"知识库原文与检索索引分别保存。模型调用会向你选择的服务发送相关内容。部分 AI \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#download-title \"安装指南与系统要求\"",
+   "msg": "the screen at scroll 4322px (the top of section 6) shows 347px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#download-title \"安装指南与系统要求\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\"",
+   "msg": "the screen at scroll 3659px (the top of section 5) shows 237px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#download \"Tpus.安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\"",
+   "msg": "the content of section 7 runs 66px from the left and 80px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; 66 and 80px are not one margin (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.site-footer \"内容与素材，集中管理。使用手册 阅读安装指南 联系我们 隐私说明使用说明Tpus\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip-link \"跳至主要内容\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip-link \"跳至主要内容\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.site-header \"Tpus.内容工作台发布流程知识库与 AI常见问题使用指南阅读安装指南 01内容\"",
+   "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 6 more like it: \"内容与多平台发布工作台面向内容创作者和运营人员，\", \"内容与素材，集中管理。使用手册 阅读安装指南 联\", \"查看内容工作台从内容整理，到核验发布结果。\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.site-header \"Tpus.内容工作台发布流程知识库与 AI常见问题使用指南阅读安装指南 01内容\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示01 / 03选择账号和脚本\"",
+   "msg": "a box runs 1075-1375px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示01 / 03选择账号和脚本\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\"",
+   "msg": "\"暂停流程演示动画\" runs 1335-1367px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (and 1 more like it: \"暂停流程演示动画\") (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#download > div.site-container > div.closing-sections_downloadTop__wml__ > span.closing-sections_downloadMark__I6XoY \"Tpus.\"",
+   "msg": "1 text block starts on a left line at x 1321, 1241px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#download > div.site-container > div.closing-sections_downloadTop__wml__ > span.closing-sections_downloadMark__I6XoY \"Tpus.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > p \"当前可用安装包与安装步骤以官方操作手册为准。\"",
+   "msg": "1 text block starts on a left line at x 1118, 1038px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (and 3 more like it: x 851, x 106, x 94) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > p \"当前可用安装包与安装步骤以官方操作手册为准。\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.site-footer > div.site-container > div.footer-bottom \"© 2026 Tpus.蜀ICP备2025159691号川公网安备5101070\"",
+   "msg": "a box over half the container wide runs 80-1360px, not on the container's lines at 66-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.site-footer > div.site-container > div.footer-bottom \"© 2026 Tpus.蜀ICP备2025159691号川公网安备5101070\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#experience > div.site-container.wrap > div.capabilities_capabilityGrid__lq4dq \"内容编辑文章、图文与视频统一管理文章、图文与视频，并使用 Markdown 编辑\"",
+   "msg": "a row of 3 items: its items are 356/370/361px tall, not one height (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#experience > div.site-container.wrap > div.capabilities_capabilityGrid__lq4dq \"内容编辑文章、图文与视频统一管理文章、图文与视频，并使用 Markdown 编辑\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\"",
+   "msg": "\"暂停流程演示动画\" ends at 1367px, past the container's right line at 1360px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle \"暂停流程演示动画\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.hero-section > div.site-container.wrap \"内容与多平台发布工作台面向内容创作者和运营人员，管理文章、图文、视频三类内容，并\"",
+   "msg": "the two columns of the split start 31px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.hero-section > div.site-container.wrap \"内容与多平台发布工作台面向内容创作者和运营人员，管理文章、图文、视频三类内容，并\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#download > div.site-container > div.closing-sections_downloadGrid__1MBXA \"安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以官方操作手\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 1020, the first split's at 623; its right column starts at x 1020, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#download > div.site-container > div.closing-sections_downloadGrid__1MBXA \"安装指南与系统要求阅读安装指南 阅读完整手册当前可用安装包与安装步骤以官方操作手\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#faq > div.site-container.wrap \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 653, the first split's at 623; its right column starts at x 653, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#faq > div.site-container.wrap \"常见问题先了解平台脚本、发布确认与数据处理方式。本地内容与配置Tpus 工作区按\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceHeading__gD0Da \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 851, the first split's at 623; its right column starts at x 851, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (and 1 more like it: \"内容与多平台发布工作台面向内容创作者和运营人员，\") (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#intelligence > div.site-container.wrap > div.closing-sections_intelligenceHeading__gD0Da \"知识库与 AI 创作导入文本、网页与 RSS/Atom 订阅。检索相关内容，再连\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\"",
+   "msg": "lies over the text \"留一点时间观察，留一个空间写作。 让好内容，从这里出发。\" (div.demo-article > p:nth-of-type(3))",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.workspace-demo > div.demo-app > aside.demo-publish-panel > button.demo-preview-button \"预览发布流程\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\"",
+   "msg": "the card div.hero-visual > div.hero-visual-tag lies over the button \"预览发布流程\" (182x17px of it)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 03 / 03 核验链接或回执\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle",
+   "msg": "a 30x30px tap target: 0px from the next one (\"预览发布流程\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.hero-visual > div.hero-visual-tag > button.hero-loop-toggle"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > a.button.button-dark \"阅读安装指南\"",
+   "msg": "one button style (soft, fill #1f4ead) in 3 heights: 40, 44, 52px (\"阅读安装指南\" 52px, \"预览发布流程\" 40px)",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "div.site-container > div.closing-sections_downloadGrid__1MBXA > div.closing-sections_downloadActions__LJkHP > a.button.button-dark \"阅读安装指南\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h2#workflow-title \"可复用的发布流程\"",
+   "msg": "an h2 at 38px, as large as the h1 (36.7px) or larger",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h2#workflow-title \"可复用的发布流程\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 > h3 \"文章、图文与视频\"",
+   "msg": "h3 headings in 3 sizes, 13px (\"你配置的模型\") to 18px (x1.38)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.capabilities_capabilityGrid__lq4dq > article:nth-of-type(1) > div.capabilities_featureCaption__ZPGL8 > h3 \"文章、图文与视频\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ > p:nth-of-type(2) > span \"模型调用会向你选择的服务发送相关内容。部分 AI 创作能力需要会员权限。\"",
+   "msg": "left edge at 44px, 24px off the page margin at 20px (57 elements, like p:nth-of-type(1))",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.site-container.wrap > div.closing-sections_intelligenceNotes__P4K4_ > p:nth-of-type(2) > span \"模型调用会向你选择的服务发送相关内容。部分 AI 创作能力需要会员权限。\""
+   ]
+  },
+  {
+   "check": "menu-toggle",
+   "where": "header.site-header > div.site-container.header-inner > div.header-actions > button.motion-toggle:nth-of-type(1) \"暂停动态效果\"",
+   "msg": "the menu button (\"暂停动态效果\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+   "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "menu-toggle"
+   ],
+   "wheres": [
+    "header.site-header > div.site-container.header-inner > div.header-actions > button.motion-toggle:nth-of-type(1) \"暂停动态效果\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 02 / 03 复用已测试流程\"",
+   "msg": "the card div.hero-visual > div.hero-visual-tag lies over the button \"预览发布流程\" (182x17px of it)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "section.hero-section > div.site-container.wrap > div.hero-visual > div.hero-visual-tag \"发布流程演示 02 / 03 复用已测试流程\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 23,
+ "at": "2026-11-30T16:45:13.781Z"
+}
