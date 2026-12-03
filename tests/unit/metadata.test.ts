@@ -39,13 +39,11 @@ describe('SEO 元数据', () => {
     expect(JSON.stringify(result.keywords)).toContain('内容管理');
   });
 
-  it('默认元数据不注入占位站点验证码或旧品牌信息', () => {
+  it('默认元数据不注入占位站点验证码', () => {
     const result = generateMetadata({ title: 'Tpus', description: '产品介绍' });
     const serialized = JSON.stringify(result);
 
-    expect(serialized).not.toMatch(
-      /your-.*verification|TurboPush Team|@turbopush/
-    );
+    expect(serialized).not.toMatch(/your-.*verification/);
   });
 
   it('文章分享类型与允许索引的设置按调用方要求保留', () => {

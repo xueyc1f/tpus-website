@@ -65,9 +65,7 @@ npm run start
 
 首页使用 GSAP、Motion 和 SVG/CSS 动画展示内容关系与发布步骤。动态效果遵循 `prefers-reduced-motion`，导航提供暂停动效开关；知识连接图由官网自己的 SVG 路径与样式实现。
 
-各页面静态输出标题、描述、canonical 和分享元数据，`/robots.txt` 与 `/sitemap.xml` 随构建导出。站点地址、手册链接、产品文案和问答集中在 `src/lib/site-content.ts`。更改域名时还需同步检查 SEO 配置、静态跳转页和下载服务的允许来源。
-
-`public/privacy.html`、`public/terms.html` 保留旧链接到新页面的跳转；站点验证文件继续供搜索引擎读取。`public/sw.js` 用于退役本站旧缓存，避免旧离线页面覆盖新官网，当前页面不注册新的离线缓存。
+各页面静态输出标题、描述、canonical 和分享元数据，`/robots.txt` 与 `/sitemap.xml` 随构建导出。站点地址、手册链接、产品文案和问答集中在 `src/lib/site-content.ts`。更改域名时还需同步检查 SEO 配置和下载服务的允许来源；站点验证文件位于 `public/` 供搜索引擎读取。
 
 ## 安装包下载
 

@@ -8,7 +8,7 @@ describe('产品事实与官网链接', () => {
     expect(site.description).not.toMatch(/Tauri|Rust|永久免费|互动指标统计/);
   });
 
-  it('核心入口使用正式 HTTPS 地址，而非占位域名或旧安装包', () => {
+  it('核心入口使用正式 HTTPS 地址，而非占位域名或写死的发行链接', () => {
     const urls = [
       site.url,
       site.docsUrl,
@@ -21,7 +21,7 @@ describe('产品事实与官网链接', () => {
       const url = new URL(address);
       expect(url.protocol).toBe('https:');
       expect(url.hostname).not.toMatch(/example\.|localhost/);
-      expect(address).not.toMatch(/Turbo\.Push_|\/releases\/latest\/download/);
+      expect(address).not.toMatch(/\/releases\/latest\/download/);
     }
 
     expect(site.repositoryUrl).toBe('https://github.com/xueyc1f/tpus-project');

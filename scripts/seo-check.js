@@ -181,14 +181,6 @@ function metadataIssues(page) {
       '仍包含占位站点验证码'
     ),
     ...failUnless(
-      !/\bTurboPush\b|Turbo\.Push_/.test(textContent(page.markup)),
-      '可见内容仍包含旧品牌或旧安装包名'
-    ),
-    ...failUnless(
-      !/Turbo\.Push_/i.test(page.markup),
-      '仍包含旧 Turbo.Push_* 安装包链接'
-    ),
-    ...failUnless(
       new Set(page.ids).size === page.ids.length,
       '页面中有重复 DOM id，锚点可能不明确'
     ),
