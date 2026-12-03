@@ -7,6 +7,5 @@ build
 *.log
 .git
 
-# 保留第三方技能及验收产物的原始格式
+# 保留代理技能目录的原始格式
 .agents
-.taste-skill
