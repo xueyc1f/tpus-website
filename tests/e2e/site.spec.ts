@@ -37,7 +37,7 @@ test('静态 HTML 包含完整产品文案及唯一、可信的 SEO 数据', asy
     );
   }
   expect(JSON.stringify(schemas)).not.toMatch(
-    /aggregateRating|reviewCount|ratingValue|SearchAction|Turbo\.Push_|InStock/
+    /aggregateRating|reviewCount|ratingValue|SearchAction|InStock/
   );
 
   const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');

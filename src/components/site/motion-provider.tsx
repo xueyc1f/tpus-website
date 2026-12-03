@@ -36,21 +36,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     [isPaused, reduceMotion]
   );
 
-  useEffect(() => {
-    // 仅升级本站旧缓存，不注册新的离线缓存，也不触碰同源其他应用。
-    if (!('serviceWorker' in navigator)) return;
-    void navigator.serviceWorker
-      .getRegistration('/')
-      .then((registration) => {
-        if (registration?.active?.scriptURL === `${location.origin}/sw.js`) {
-          return registration.update();
-        }
-      })
-      .catch((error: unknown) =>
-        console.warn('旧官网缓存升级失败，可刷新页面重试。', error)
-      );
-  }, []);
-
   return (
     <MotionPreferences.Provider value={preferences}>
       <MotionConfig reducedMotion={isPaused ? 'always' : 'user'}>
