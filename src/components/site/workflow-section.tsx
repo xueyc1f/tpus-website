@@ -1,171 +1,257 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import {
+  AlertCircle,
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Check,
   CheckCheck,
-  CircleDot,
-  Code2,
-  FileText,
+  Cpu,
   Link2,
   MousePointer2,
-  Play,
   ScanLine,
   ShieldCheck,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { site, workflowSteps } from '@/lib/site-content';
 import { useMotionPreferences } from './motion-provider';
-import layoutStyles from './workflow.module.css';
-import sceneStyles from './workflow-scenes.module.css';
+import { RecordReplayShowcase } from './record-replay-showcase';
+import styles from './workflow-section.module.css';
 
-const styles = { ...layoutStyles, ...sceneStyles };
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-function RecordingScene() {
-  return (
-    <div className={styles.recordingScene}>
-      <div className={styles.browserToolbar}>
-        <div>
-          <i />
-          <i />
-          <i />
-        </div>
-        <span>
-          <ShieldCheck size={11} aria-hidden="true" />
-          受管理的浏览器
-        </span>
-        <span className={styles.recordingPill}>
-          <span />
-          录制流程
-        </span>
-      </div>
-      <div className={styles.recordingBody}>
-        <p className={styles.visualEyebrow}>浏览器工作流示意</p>
-        <h3>先把流程走一遍。</h3>
-        <div className={styles.recordingField}>
-          <span>文章标题</span>
-          <strong>把灵感写进日常</strong>
-        </div>
-        <div className={styles.recordingField}>
-          <span>正文内容</span>
-          <div className={styles.textLines}>
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-        <div className={styles.recordingAction}>
-          <span>确认提交边界</span>
-          <ArrowRight size={13} aria-hidden="true" />
-        </div>
-        <div className={`record-pointer ${styles.recordPointer}`}>
-          <MousePointer2 size={22} strokeWidth={1.5} aria-hidden="true" />
-          <span>记录你的操作</span>
-        </div>
-      </div>
-      <div className={styles.recordedAction}>
-        <span>
-          <CircleDot size={13} aria-hidden="true" />
-          操作被整理成步骤
-        </span>
-        <span>
-          可视化脚本 <ArrowUpRight size={12} aria-hidden="true" />
-        </span>
-      </div>
-    </div>
-  );
+interface SceneProps {
+  motionAllowed: boolean;
 }
 
-function ReplayScene() {
+const sceneEase = [0.16, 1, 0.3, 1] as const;
+
+function RecordingScene({ motionAllowed }: SceneProps) {
+  const fields = [
+    { label: '标题输入框', token: '{{ title }}' },
+    { label: '正文与本地图片注入', token: '{{ content }}' },
+    { label: '封面与话题预设', token: '{{ cover }}' },
+  ];
+
   return (
-    <div className={styles.replayScene}>
-      <div className={styles.sceneTopline}>
-        <span>
-          <Code2 size={14} aria-hidden="true" />
-          我的发布工作流
+    <div>
+      <div className={styles.sceneBar}>
+        <span className={styles.sceneBarTitle}>
+          <ShieldCheck size={14} aria-hidden="true" />
+          受管理的 Chrome / Chromium 浏览器
         </span>
-        <span className={styles.sceneType}>脚本示意</span>
-      </div>
-      <div className={styles.scriptTitle}>
-        <span className={styles.scriptIcon}>
-          <SlidersHorizontal size={24} strokeWidth={1.4} aria-hidden="true" />
+        <span className={`${styles.sceneChip} ${styles.sceneChipLive}`}>
+          <i aria-hidden="true" />
+          录制模式
         </span>
-        <h3>把变量留给下一次。</h3>
-        <p>流程复用，内容常新。</p>
       </div>
-      <div className={styles.variableRows}>
-        {[
-          { key: '标题', value: '{{ title }}' },
-          { key: '正文', value: '{{ content }}' },
-          { key: '封面', value: '{{ cover }}' },
-        ].map((row) => (
-          <div
-            className={`workflow-variable ${styles.variableRow}`}
-            key={row.key}
+      <h3 className={styles.sceneHeadline}>走一遍真实页面，变量自动留位</h3>
+      <p className={styles.sceneSub}>
+        录制器记录稳定的控件事实、媒体上传路径与显式提交边界，生成可在工作台检查和编辑的脚本。
+      </p>
+      <div className={styles.captureStack}>
+        {fields.map((field, index) => (
+          <m.div
+            key={field.token}
+            className={styles.captureField}
+            initial={motionAllowed ? { opacity: 0, x: -12 } : false}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: motionAllowed ? 0.36 : 0,
+              delay: motionAllowed ? 0.06 + index * 0.08 : 0,
+              ease: sceneEase,
+            }}
           >
-            <span>{row.key}</span>
-            <code>{row.value}</code>
-            <Check size={13} aria-hidden="true" />
-          </div>
+            <span>{field.label}</span>
+            <code>{field.token}</code>
+          </m.div>
         ))}
       </div>
-      <div className={styles.replaySummary}>
-        <FileText size={14} aria-hidden="true" />
-        <span>选好内容</span>
-        <ArrowRight size={13} aria-hidden="true" />
-        <Play size={13} aria-hidden="true" />
-        <span>复用适用脚本</span>
+      <m.div
+        className={styles.boundaryBanner}
+        initial={motionAllowed ? { opacity: 0, y: 10 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: motionAllowed ? 0.4 : 0,
+          delay: motionAllowed ? 0.3 : 0,
+          ease: sceneEase,
+        }}
+      >
+        <span>
+          <MousePointer2
+            size={14}
+            style={{ display: 'inline', marginRight: 6 }}
+            aria-hidden="true"
+          />
+          显式标记最终提交边界，杜绝中间步骤误判
+        </span>
+        <ArrowRight size={14} aria-hidden="true" />
+      </m.div>
+    </div>
+  );
+}
+
+function ReplayScene({ motionAllowed }: SceneProps) {
+  const lanes = [
+    {
+      name: '微信公众号 · A',
+      width: '82%',
+      badge: '执行中 · 04/05',
+      queued: false,
+    },
+    {
+      name: '小红书 · B',
+      width: '64%',
+      badge: '执行中 · 03/05',
+      queued: false,
+    },
+    {
+      name: '微信公众号 · A',
+      width: '22%',
+      badge: '同账号串行排队',
+      queued: true,
+    },
+  ];
+
+  return (
+    <div>
+      <div className={styles.sceneBar}>
+        <span className={styles.sceneBarTitle}>
+          <Cpu size={14} aria-hidden="true" />
+          多账号执行调度器
+        </span>
+        <span className={styles.sceneChip}>先测试 · 再回放</span>
+      </div>
+      <h3 className={styles.sceneHeadline}>不同账号并发执行，同账号严格串行</h3>
+      <p className={styles.sceneSub}>
+        按有效并发上限调度不同平台账号；同一账号的多个任务顺序排队，避免会话互抢或页面覆盖。
+      </p>
+      <div className={styles.laneList}>
+        {lanes.map((lane, index) => (
+          <m.div
+            key={`${lane.name}-${index}`}
+            className={styles.laneRow}
+            initial={motionAllowed ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: motionAllowed ? 0.36 : 0,
+              delay: motionAllowed ? 0.05 + index * 0.08 : 0,
+              ease: sceneEase,
+            }}
+          >
+            <span className={styles.laneName}>{lane.name}</span>
+            <span className={styles.laneTrack} aria-hidden="true">
+              <m.span
+                className={`${styles.laneProgress} ${
+                  lane.queued ? styles.laneProgressQueued : ''
+                }`}
+                style={{ width: lane.width }}
+                initial={motionAllowed ? { scaleX: 0 } : false}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: motionAllowed ? 0.72 : 0,
+                  delay: motionAllowed ? 0.14 + index * 0.1 : 0,
+                  ease: sceneEase,
+                }}
+              />
+            </span>
+            <span
+              className={`${styles.laneBadge} ${
+                lane.queued ? styles.laneBadgeQueued : ''
+              }`}
+            >
+              {lane.badge}
+            </span>
+          </m.div>
+        ))}
+      </div>
+      <div className={styles.replayMeta}>
+        <Check size={14} aria-hidden="true" />
+        <span>本地图片走编辑器原生上传，无法证明写入完整则显式报错。</span>
       </div>
     </div>
   );
 }
 
-function EvidenceScene() {
+function EvidenceScene({ motionAllowed }: SceneProps) {
   return (
-    <div className={styles.evidenceScene}>
-      <div className={styles.sceneTopline}>
-        <span>
+    <div>
+      <div className={styles.sceneBar}>
+        <span className={styles.sceneBarTitle}>
           <ScanLine size={14} aria-hidden="true" />
-          发布结果核验
+          业务证据核验层
         </span>
-        <span className={styles.sceneType}>状态示意</span>
+        <span className={styles.sceneChip}>拒绝虚报成功</span>
       </div>
-      <div className={styles.evidenceHeading}>
-        <span>
-          <ShieldCheck size={26} strokeWidth={1.3} aria-hidden="true" />
-        </span>
-        <h3>
-          让结果，
-          <br />
-          有值得相信的依据。
-        </h3>
-      </div>
-      <div className={styles.resultVerified}>
-        <span className={styles.resultIcon}>
-          <CheckCheck size={17} aria-hidden="true" />
+      <h3 className={styles.sceneHeadline}>任务接纳 ≠ 步骤跑完 ≠ 发布成功</h3>
+      <p className={styles.sceneSub}>
+        仅当校验到匹配的作品链接、页面结果或提交链路回执时标记成功；证据不足则保留待核实，绝不自动盲目重发。
+      </p>
+      <m.div
+        className={styles.evidenceCardOk}
+        initial={motionAllowed ? { opacity: 0, y: 12, scale: 0.98 } : false}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: motionAllowed ? 0.4 : 0,
+          delay: motionAllowed ? 0.05 : 0,
+          ease: sceneEase,
+        }}
+      >
+        <span className={styles.evidenceIconOk} aria-hidden="true">
+          <CheckCheck size={17} />
         </span>
         <div>
           <strong>已确认发布</strong>
-          <p>取得匹配的作品链接或平台回执</p>
+          <p>校验通过：目标主文档地址与发布请求回执一致。</p>
         </div>
-        <span className={styles.resultBadge}>有据可查</span>
-      </div>
-      <div className={styles.evidenceLink}>
-        <Link2 size={12} aria-hidden="true" />
-        <span>作品链接 / 平台回执</span>
-        <Check size={12} aria-hidden="true" />
-      </div>
-      <div className={styles.resultPending}>
-        <CircleDot size={15} aria-hidden="true" />
+        <span className={styles.evidenceTagOk}>有据可查</span>
+      </m.div>
+      <m.div
+        className={styles.evidenceProof}
+        initial={motionAllowed ? { opacity: 0, x: -10 } : false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: motionAllowed ? 0.36 : 0,
+          delay: motionAllowed ? 0.16 : 0,
+          ease: sceneEase,
+        }}
+      >
+        <span>
+          <Link2
+            size={12}
+            style={{ display: 'inline', marginRight: 6 }}
+            aria-hidden="true"
+          />
+          observed_url + result_request_evidence
+        </span>
+        <span>VERIFIED</span>
+      </m.div>
+      <m.div
+        className={styles.evidenceCardWarn}
+        initial={motionAllowed ? { opacity: 0, y: 12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: motionAllowed ? 0.4 : 0,
+          delay: motionAllowed ? 0.26 : 0,
+          ease: sceneEase,
+        }}
+      >
+        <span className={styles.evidenceIconWarn} aria-hidden="true">
+          <AlertCircle size={17} />
+        </span>
         <div>
-          <strong>待核实</strong>
-          <p>未取得足够证据，保留真实的不确定性。</p>
+          <strong>待核实（needs_verification）</strong>
+          <p>
+            已触达提交边界但未拿到充分证据，保留真实状态供你核对，避免重复发文。
+          </p>
         </div>
-      </div>
+      </m.div>
     </div>
   );
 }
@@ -173,64 +259,148 @@ function EvidenceScene() {
 const scenes = [RecordingScene, ReplayScene, EvidenceScene];
 
 export function WorkflowSection() {
+  const rootRef = useRef<HTMLElement>(null);
+  const railFillRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
   const { motionAllowed } = useMotionPreferences();
+  const ActiveScene = scenes[active];
+
+  useGSAP(
+    () => {
+      if (!motionAllowed) return;
+      const media = gsap.matchMedia();
+
+      media.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-wf-reveal]', {
+          opacity: 0,
+          y: 22,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top 76%',
+            once: true,
+          },
+        });
+      });
+
+      media.add(
+        '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const items = gsap.utils.toArray<HTMLElement>('[data-wf-step]');
+          items.forEach((item, index) => {
+            ScrollTrigger.create({
+              trigger: item,
+              start: 'top 58%',
+              end: 'bottom 42%',
+              onEnter: () => setActive(index),
+              onEnterBack: () => setActive(index),
+            });
+          });
+
+          if (railFillRef.current) {
+            gsap.fromTo(
+              railFillRef.current,
+              { scaleY: 0.16 },
+              {
+                scaleY: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: '[data-wf-list]',
+                  start: 'top 64%',
+                  end: 'bottom 48%',
+                  scrub: 0.25,
+                },
+              }
+            );
+          }
+        }
+      );
+
+      return () => media.revert();
+    },
+    { scope: rootRef, dependencies: [motionAllowed], revertOnUpdate: true }
+  );
 
   return (
     <section
+      ref={rootRef}
       id="workflow"
-      className={`workflow-section ${styles.workflowSection}`}
+      className={styles.section}
+      data-motion={motionAllowed ? 'on' : 'off'}
       aria-labelledby="workflow-title"
     >
-      <div className="site-container wrap">
-        <div className={styles.workflowHeading}>
+      <div className="site-container">
+        <div className={styles.header} data-wf-reveal="">
           <div>
-            <p className="eyebrow">
-              <span className="eyebrow-line" />
-              让流程记住重复
+            <p className="eyebrow eyebrow-dark">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              可靠发布内核
             </p>
-            <h2 id="workflow-title">可复用的发布流程</h2>
+            <h2 id="workflow-title">录制一次，测试验证，凭据收尾</h2>
           </div>
-          <p>
-            在受管理的浏览器中录制一次操作。
-            <br />
-            下一次选择内容、账号和脚本，再检查执行结果。
-            <br />
-            <span>执行结束后，系统继续核对发布凭据。</span>
+          <p className={styles.headerLead}>
+            在受管理的浏览器中录制一次真实发布流程，将重复点击沉淀为可复用脚本。
+            <strong>执行结束不等于发布成功</strong>
+            ，Tpus 会继续核对业务证据，让每一次发布都有迹可循。
           </p>
         </div>
-        <div className={styles.workflowStage}>
-          <div className={styles.workflowSteps}>
-            <div className={styles.stepProgress} aria-hidden="true">
-              <span className="workflow-progress-fill" />
+
+        <RecordReplayShowcase />
+
+        <div className={styles.stageGrid}>
+          <div className={styles.stepsColumn} data-wf-list="">
+            <div className={styles.railTrack} aria-hidden="true">
+              <span
+                ref={railFillRef}
+                className={styles.railFill}
+                style={
+                  motionAllowed
+                    ? undefined
+                    : {
+                        transform: `scaleY(${(active + 1) / workflowSteps.length})`,
+                      }
+                }
+              />
             </div>
-            <ol aria-label="发布工作流步骤">
+
+            <ol className={styles.stepList} aria-label="发布工作流步骤">
               {workflowSteps.map((step, index) => (
                 <li
                   key={step.id}
-                  className={active === index ? styles.stepActive : ''}
+                  data-wf-step=""
+                  className={active === index ? styles.stepActive : undefined}
                 >
                   <button
                     type="button"
+                    className={styles.stepButton}
                     onClick={() => setActive(index)}
                     aria-pressed={active === index}
                     aria-controls="workflow-visual"
                     aria-label={`查看第 ${index + 1} 步：${step.title}`}
                   >
-                    <span className={styles.stepNumber}>0{index + 1}</span>
+                    <span className={`${styles.stepNumber} tabular-nums`}>
+                      0{index + 1}
+                    </span>
                     <span>
-                      <strong>{step.title}</strong>
+                      <strong className={styles.stepTitle}>{step.title}</strong>
                       <span className={styles.stepDescription}>
                         {step.description}
                       </span>
                     </span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight
+                      size={16}
+                      className={styles.stepArrow}
+                      aria-hidden="true"
+                    />
                   </button>
                 </li>
               ))}
             </ol>
+
             <a
-              className={`text-link ${styles.workflowGuide}`}
+              className={`text-link ${styles.guideLink}`}
               href={site.publishingGuideUrl}
               target="_blank"
               rel="noreferrer"
@@ -238,41 +408,49 @@ export function WorkflowSection() {
               了解第一次发布 <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
-          <div className={styles.workflowVisualWrap}>
+
+          <div className={styles.visualColumn}>
             <div
-              className={styles.workflowVisual}
+              className={styles.visualFrame}
               id="workflow-visual"
+              data-step={active}
               aria-label="三阶段发布流程演示"
             >
-              <div className={styles.sceneAmbient} aria-hidden="true" />
-              <m.div
-                key={active}
-                className={styles.scenePanel}
-                initial={false}
-                animate={{ opacity: 1 }}
-                transition={{ duration: motionAllowed ? 0.15 : 0 }}
-              >
-                {(() => {
-                  const ActiveScene = scenes[active];
-                  return <ActiveScene />;
-                })()}
-              </m.div>
-              <div className={styles.workflowSceneCounter} aria-hidden="true">
-                <span>0{active + 1}</span> / 03
+              <AnimatePresence initial={false} mode="wait">
+                <m.div
+                  key={active}
+                  className={styles.scenePanel}
+                  initial={motionAllowed ? { opacity: 0, y: 8 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={motionAllowed ? { opacity: 0, y: -6 } : undefined}
+                  transition={{
+                    duration: motionAllowed ? 0.16 : 0,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
+                  <ActiveScene motionAllowed={motionAllowed} />
+                </m.div>
+              </AnimatePresence>
+
+              <div className={styles.visualCounter} aria-hidden="true">
+                <span>{workflowSteps[active]?.title}</span>
+                <strong className="tabular-nums">0{active + 1} / 03</strong>
               </div>
             </div>
-            <p className={styles.workflowFootnote}>
-              发布需要有效账号和适用于当前页面的脚本。平台目录不等于已验证的发布能力。
+
+            <p className={styles.footnote}>
+              发布需要有效登录账号与适配当前页面的已测试脚本；平台目录仅表示内置配置入口，不代表无条件发布成功。
             </p>
           </div>
         </div>
-        <div className={styles.workflowBottom}>
-          <span>
-            <ShieldCheck size={14} aria-hidden="true" />
-            执行完成与发布成功分开记录。
+
+        <div className={styles.bottomBar}>
+          <span className={styles.bottomFact}>
+            <ShieldCheck size={15} aria-hidden="true" />
+            任务接纳、步骤完成与业务确认分离记录，不隐藏真实不确定性。
           </span>
-          <a href="#intelligence">
-            查看知识库与 AI <ArrowDown size={13} aria-hidden="true" />
+          <a href="#intelligence" className={styles.bottomLink}>
+            查看知识库、AI 与系统架构 <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

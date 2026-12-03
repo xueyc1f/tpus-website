@@ -13,16 +13,17 @@ import * as m from 'motion/react-m';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Check,
   ChevronDown,
   Clapperboard,
   FileText,
   FolderOpen,
+  Globe2,
   Images,
   Library,
   MessageCircle,
-  Globe2,
   MoreHorizontal,
   PanelLeft,
   Search,
@@ -32,6 +33,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { useMotionPreferences } from './motion-provider';
+import styles from './workspace-demo.module.css';
 
 const contentKinds = [
   { label: '文章', icon: FileText },
@@ -44,44 +46,45 @@ const channels = [
     id: 'wechat',
     label: '微信公众号',
     icon: MessageCircle,
-    className: 'channel-wechat',
+    className: styles.channelWechat,
   },
-  { id: 'red', label: '小红书', icon: Images, className: 'channel-red' },
-  { id: 'zhihu', label: '知乎', icon: Globe2, className: 'channel-zhihu' },
+  { id: 'red', label: '小红书', icon: Images, className: styles.channelRed },
+  { id: 'zhihu', label: '知乎', icon: Globe2, className: styles.channelZhihu },
 ] as const;
 
 function ContentPreview({ kind }: { kind: number }) {
   if (kind === 1) {
     return (
-      <div className="demo-image-post">
-        <div className="demo-image-art">
+      <div>
+        <div className={styles.imageArt}>
           <span>
             把灵感
             <br />
             写进日常。
           </span>
-          <div className="paper-sun" />
-          <div className="paper-arch" />
+          <div className={styles.imageOrb} aria-hidden="true" />
         </div>
-        <div className="demo-post-thumbnails">
+        <div className={styles.thumbRow} aria-hidden="true">
           <span />
           <span />
           <span />
-          <span className="thumbnail-count">+ 添加图片</span>
+          <span className={styles.thumbAdd}>+ 添加图片</span>
         </div>
-        <p className="demo-heading">在日常里，发现值得分享的瞬间</p>
-        <p>一组图片，一段记录。给每个平台的读者，讲同一个好故事。</p>
+        <p className={styles.docHeading}>在日常里，发现值得分享的瞬间</p>
+        <p className={styles.docCopy}>
+          一组图片，一段记录。给每个平台的读者，讲同一个好故事。
+        </p>
       </div>
     );
   }
   if (kind === 2) {
     return (
-      <div className="demo-video-post">
-        <div className="demo-video-art">
-          <Clapperboard size={32} strokeWidth={1.2} aria-hidden="true" />
+      <div>
+        <div className={styles.videoArt}>
+          <Clapperboard size={30} strokeWidth={1.3} aria-hidden="true" />
           <span>城市里的慢镜头</span>
           <small>视频内容示例</small>
-          <div className="video-timeline" aria-hidden="true">
+          <div className={styles.videoTimeline} aria-hidden="true">
             <i />
             <i />
             <i />
@@ -91,9 +94,11 @@ function ContentPreview({ kind }: { kind: number }) {
             <i />
           </div>
         </div>
-        <p className="demo-heading">城市里的慢镜头.mp4</p>
-        <p>整理视频、封面和发布文案，再将内容带到不同的平台。</p>
-        <div className="demo-file-meta">
+        <p className={styles.docHeading}>城市里的慢镜头.mp4</p>
+        <p className={styles.docCopy}>
+          整理视频、封面和发布文案，再通过已测试脚本分发到不同平台。
+        </p>
+        <div className={styles.tagRow}>
           <span>视频与封面</span>
           <span>统一管理</span>
         </div>
@@ -101,29 +106,22 @@ function ContentPreview({ kind }: { kind: number }) {
     );
   }
   return (
-    <div className="demo-article">
-      <div className="demo-document-meta">
+    <div>
+      <div className={styles.docMeta}>
         <span>创作笔记</span>
         <span>草稿 · Markdown</span>
       </div>
-      <p className="demo-heading">把灵感写进日常</p>
-      <p className="demo-article-lead">
-        那些值得被记录的，
-        <br />
-        往往就藏在每天经过的地方。
+      <p className={styles.docHeading}>把灵感写进日常</p>
+      <p className={styles.docCopy}>
+        那些值得被记录的，往往就藏在每天经过的地方。
       </p>
-      <div className="demo-cover">
+      <div className={styles.articleCover}>
         <span>把观察写下来</span>
-        <small>创作笔记</small>
+        <small>本地图片自动随文上传</small>
       </div>
-      <p>
-        留一点时间观察，留一个空间写作。
-        <br />
-        让好内容，从这里出发。
-      </p>
-      <div className="demo-document-tags">
+      <div className={styles.tagRow}>
         <span>Markdown</span>
-        <span>图片</span>
+        <span>图片素材</span>
         <span>排版主题</span>
       </div>
     </div>
@@ -143,10 +141,10 @@ export function WorkspaceDemo() {
   const id = useId();
   const reduceMotion = useReducedMotion();
   const { motionAllowed } = useMotionPreferences();
-  const duration = reduceMotion || !motionAllowed ? 0 : 0.18;
+  const duration = reduceMotion || !motionAllowed ? 0 : 0.2;
 
   const focusPreviewReturn = useCallback((node: HTMLButtonElement | null) => {
-    // 等待退出动画结束、新操作真正挂载后再交接焦点。
+    // 等待切换动画结束、返回按钮挂载后再交接焦点。
     if (node && previewFocusRequested.current) {
       previewFocusRequested.current = false;
       node.focus({ preventScroll: true });
@@ -206,72 +204,73 @@ export function WorkspaceDemo() {
   }
 
   return (
-    <div className="workspace-demo">
-      <div className="demo-window-bar">
-        <div className="window-dots" aria-hidden="true">
+    <div className={styles.shell}>
+      <div className={styles.windowBar}>
+        <div className={styles.windowDots} aria-hidden="true">
           <i />
           <i />
           <i />
         </div>
-        <span>
+        <span className={styles.windowTitle}>
           <PanelLeft size={12} aria-hidden="true" /> Tpus 工作空间
         </span>
-        <span className="demo-window-local">
-          <span />
+        <span className={styles.windowBadge}>
+          <span className={styles.windowBadgeDot} aria-hidden="true" />
           交互演示
         </span>
       </div>
-      <div className="demo-app">
-        <aside className="demo-sidebar" aria-hidden="true">
-          <div className="demo-space-avatar">
-            T
-            <span>
+
+      <div className={styles.appGrid}>
+        <aside className={styles.sidebar} aria-hidden="true">
+          <div className={styles.spaceAvatar}>
+            <span className={styles.avatarMark}>T</span>
+            <span className={styles.spaceName}>
               我的工作空间
               <ChevronDown size={10} />
             </span>
           </div>
-          <span className="demo-sidebar-label">工作空间</span>
-          <span className="demo-sidebar-item active">
+          <span className={styles.sidebarLabel}>工作空间</span>
+          <span className={`${styles.sidebarItem} ${styles.sidebarItemActive}`}>
             <FolderOpen size={13} />
             内容库
           </span>
-          <span className="demo-sidebar-item">
+          <span className={styles.sidebarItem}>
             <Library size={13} />
             知识库
           </span>
-          <span className="demo-sidebar-item">
+          <span className={styles.sidebarItem}>
             <Sparkles size={13} />
             AI 创作
           </span>
-          <span className="demo-sidebar-label sidebar-label-second">
-            发布与管理
-          </span>
-          <span className="demo-sidebar-item">
+          <span className={styles.sidebarLabel}>发布与管理</span>
+          <span className={styles.sidebarItem}>
             <Workflow size={13} />
-            发布工作流
+            发布脚本
           </span>
-          <span className="demo-sidebar-item">
+          <span className={styles.sidebarItem}>
             <BookOpen size={13} />
             账号管理
           </span>
-          <span className="demo-sidebar-bottom">
+          <span className={styles.sidebarBottom}>
             <Settings2 size={12} />
             偏好设置
           </span>
         </aside>
-        <div className="demo-editor-shell">
-          <div className="demo-editor-top">
+
+        <div className={styles.editorColumn}>
+          <div className={styles.editorTop}>
             <span>
               我的内容 <span aria-hidden="true">/</span> 创作笔记
             </span>
-            <div aria-hidden="true">
+            <div className={styles.editorTools} aria-hidden="true">
               <Search size={13} />
               <MoreHorizontal size={14} />
             </div>
           </div>
+
           <div
             ref={tabsRef}
-            className="demo-tabs"
+            className={styles.tabs}
             role="tablist"
             aria-label="内容类型"
           >
@@ -281,6 +280,7 @@ export function WorkspaceDemo() {
                 role="tab"
                 key={kind.label}
                 id={`${id}-tab-${index}`}
+                className={styles.tabButton}
                 aria-selected={selectedKind === index}
                 aria-controls={`${id}-panel`}
                 tabIndex={selectedKind === index ? 0 : -1}
@@ -292,33 +292,34 @@ export function WorkspaceDemo() {
               </button>
             ))}
           </div>
+
           <div
             role="tabpanel"
             aria-label={`${contentKinds[selectedKind].label}预览`}
             id={`${id}-panel`}
             tabIndex={0}
-            className="demo-content-panel"
+            className={styles.panel}
           >
             <AnimatePresence initial={false} mode="wait">
               {preview ? (
                 <m.div
                   key="workflow"
-                  className="demo-flow-preview"
-                  initial={duration ? { opacity: 0 } : false}
-                  animate={{ opacity: 1 }}
+                  className={styles.flowPreview}
+                  initial={duration ? { opacity: 0, y: 6 } : false}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration }}
                 >
-                  <div className="demo-preview-symbol">
-                    <Workflow size={26} strokeWidth={1.4} aria-hidden="true" />
+                  <div className={styles.flowSymbol}>
+                    <Workflow size={20} strokeWidth={1.5} aria-hidden="true" />
                   </div>
-                  <span className="demo-document-meta">发布流程预览</span>
-                  <p className="demo-flow-title">
-                    内容就绪。
+                  <span className={styles.docMeta}>发布流程预览</span>
+                  <p className={styles.flowTitle}>
+                    内容就绪，
                     <br />
-                    下一步，有迹可循。
+                    每一步都有迹可循。
                   </p>
-                  <ol>
+                  <ol className={styles.flowList}>
                     {[
                       '确认内容与素材',
                       `检查 ${selectedChannels.length} 个目标账号与脚本`,
@@ -332,7 +333,7 @@ export function WorkspaceDemo() {
                   </ol>
                   <button
                     ref={focusPreviewReturn}
-                    className="demo-back"
+                    className={styles.backButton}
                     type="button"
                     onClick={closePreview}
                   >
@@ -343,7 +344,7 @@ export function WorkspaceDemo() {
               ) : (
                 <m.div
                   key={selectedKind}
-                  initial={duration ? { opacity: 0, x: 6 } : false}
+                  initial={duration ? { opacity: 0, x: 8 } : false}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration }}
@@ -354,40 +355,39 @@ export function WorkspaceDemo() {
             </AnimatePresence>
           </div>
         </div>
-        <aside className="demo-publish-panel" aria-label="演示发布目标">
-          <div className="demo-publish-title">
+
+        <aside className={styles.publishPanel} aria-label="演示发布目标">
+          <div className={styles.publishHeader}>
             <span>内容去向</span>
-            <ArrowUpRightIcon />
+            <ArrowUpRight size={13} aria-hidden="true" />
           </div>
-          <p>
-            一个内容，
-            <br />
-            连接不同的读者。
+          <p className={styles.publishLead}>
+            同一份内容，按目标账号脚本分别执行。
           </p>
-          <div className="demo-channel-list">
+          <div className={styles.channelList}>
             {channels.map((channel) => (
               <m.button
                 type="button"
                 key={channel.id}
-                className="demo-channel"
+                className={styles.channelButton}
                 aria-pressed={selectedChannels.includes(channel.id)}
                 onClick={() => toggleChannel(channel.id)}
                 whileTap={duration ? { scale: 0.97 } : undefined}
               >
                 <span
-                  className={`channel-icon ${channel.className}`}
+                  className={`${styles.channelIcon} ${channel.className}`}
                   aria-hidden="true"
                 >
-                  <channel.icon size={13} strokeWidth={1.7} />
+                  <channel.icon size={13} strokeWidth={1.8} />
                 </span>
                 <span>{channel.label}</span>
-                <span className="channel-check" aria-hidden="true">
+                <span className={styles.channelCheck} aria-hidden="true">
                   {selectedChannels.includes(channel.id) && <Check size={10} />}
                 </span>
               </m.button>
             ))}
           </div>
-          <div className="demo-publish-note">
+          <div className={styles.publishNote}>
             <ShieldCheck size={14} aria-hidden="true" />
             <span>
               演示预览，
@@ -398,7 +398,7 @@ export function WorkspaceDemo() {
           <m.button
             ref={previewTrigger}
             type="button"
-            className="demo-preview-button"
+            className={styles.previewButton}
             onClick={openPreview}
             disabled={selectedChannels.length === 0 || preview}
             whileHover={duration ? { y: -1 } : undefined}
@@ -408,32 +408,12 @@ export function WorkspaceDemo() {
             <ArrowRight size={12} aria-hidden="true" />
           </m.button>
           {selectedChannels.length === 0 && (
-            <span className="demo-selection-hint" role="status">
+            <span className={styles.selectionHint} role="status">
               请先选择一个目标平台
             </span>
           )}
         </aside>
       </div>
     </div>
-  );
-}
-
-function ArrowUpRightIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 12 12 4M4 4h8v8"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

@@ -9,8 +9,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-container">
         <div className="footer-top">
-          <div className="footer-wordmark" aria-hidden="true">
-            Tpus<span>.</span>
+          <div className="footer-brand-block">
+            <div className="footer-wordmark" aria-hidden="true">
+              Tpus<span>.</span>
+            </div>
+            <p className="footer-tagline">
+              本地内容库、向量知识库与可验证的多平台发布工作台。
+            </p>
           </div>
           <nav aria-label="页脚导航" className="footer-nav">
             <a href={site.docsUrl} target="_blank" rel="noreferrer">

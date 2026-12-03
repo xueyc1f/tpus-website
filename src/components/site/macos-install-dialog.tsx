@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { Check, Copy, Terminal, X } from 'lucide-react';
+import { useMotionPreferences } from './motion-provider';
 import styles from './macos-install-dialog.module.css';
 
 export const MACOS_INSTALL_COMMAND =
@@ -20,6 +21,7 @@ export function MacOSInstallDialog({
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const { motionAllowed } = useMotionPreferences();
   const [copyState, setCopyState] = useState<
     'idle' | 'copying' | 'copied' | 'failed'
   >('idle');
@@ -59,6 +61,7 @@ export function MacOSInstallDialog({
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-motion={motionAllowed ? 'on' : 'off'}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onCancel={(event) => {
@@ -91,12 +94,25 @@ export function MacOSInstallDialog({
         <li>
           <strong>打开「终端」，运行以下命令</strong>
           <div className={styles.commandBox}>
+            <div className={styles.commandChrome} aria-hidden="true">
+              <span className={styles.commandDots}>
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className={styles.commandTitle}>
+                <Terminal size={12} />
+                Terminal
+              </span>
+            </div>
             <pre>
               <code>{MACOS_INSTALL_COMMAND}</code>
             </pre>
             <button
               type="button"
-              className={styles.copyButton}
+              className={`${styles.copyButton} ${
+                copyState === 'copied' ? styles.copyButtonCopied : ''
+              }`}
               onClick={copyCommand}
               disabled={copyState === 'copying'}
             >
@@ -141,7 +157,7 @@ export function MacOSInstallDialog({
         </button>
         <button
           type="button"
-          className="button button-primary"
+          className={`button button-primary ${styles.continueButton}`}
           onClick={() => {
             dialogRef.current?.close();
             onContinue();

@@ -1,0 +1,546 @@
+.theater {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 30px);
+  margin-bottom: 52px;
+  background:
+    radial-gradient(
+      520px 280px at 18% 15%,
+      rgba(37, 99, 235, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      520px 280px at 84% 85%,
+      rgba(16, 185, 129, 0.12),
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.92) 0%,
+      rgba(8, 13, 25, 0.96) 100%
+    );
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 32px 86px -34px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.phaseBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  color: #dbeafe;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.phaseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+.phaseSummary {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.phaseSummary strong {
+  color: #ffffff;
+  font-weight: 650;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.savingsChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.controlBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s var(--ease-quint);
+}
+
+.controlBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(148, 163, 184, 0.44);
+  color: #ffffff;
+}
+
+.controlBtn:active {
+  transform: scale(0.92);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) 120px minmax(0, 1.12fr);
+  align-items: center;
+  gap: 0;
+}
+
+/* 左列：一次录制模拟浏览器 */
+.recordPane {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(7, 11, 22, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 16px;
+  overflow: hidden;
+}
+
+.paneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.paneDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.paneDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: block;
+}
+
+.paneDots i:nth-child(1) {
+  background: rgba(248, 113, 113, 0.7);
+}
+
+.paneDots i:nth-child(2) {
+  background: rgba(251, 191, 36, 0.7);
+}
+
+.paneDots i:nth-child(3) {
+  background: rgba(52, 211, 153, 0.7);
+}
+
+.recTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.recTag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f87171;
+  display: inline-block;
+}
+
+.formCanvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.fieldToken {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #7dd3fc;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.submitTarget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px dashed rgba(96, 165, 250, 0.5);
+  color: #dbeafe;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.submitBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #fecaca;
+}
+
+.scriptOutput {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(56, 189, 248, 0.14) 100%
+  );
+  border: 1px solid rgba(96, 165, 250, 0.46);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px -12px rgba(37, 99, 235, 0.72);
+}
+
+.scriptOutput code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #93c5fd;
+}
+
+/* 精密模拟指针与点击涟漪 */
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+  opacity: 0;
+}
+
+.ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  border-radius: 999px;
+  border: 2px solid rgba(96, 165, 250, 0.9);
+  background: rgba(56, 189, 248, 0.2);
+  pointer-events: none;
+  z-index: 11;
+  opacity: 0;
+}
+
+/* 中列：1 -> 3 SVG 扇出光轨 */
+.bridgePane {
+  position: relative;
+  height: 264px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bridgeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bridgeBasePath {
+  stroke: rgba(148, 163, 184, 0.24);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.bridgePulsePath {
+  stroke: url(#rrBeamGradient);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 26 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.bridgeHub {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #1d4ed8 0%, #0ea5e9 100%);
+  border: 1px solid rgba(191, 219, 254, 0.55);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 30px -8px rgba(37, 99, 235, 0.8),
+    0 0 0 5px rgba(37, 99, 235, 0.16);
+}
+
+/* 右列：多账号并发自动回放泳道 */
+.replayPane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.targetCard {
+  position: relative;
+  border-radius: 14px;
+  padding: 13px 15px;
+  background: rgba(7, 11, 22, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.targetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.targetInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.targetDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dotWechat {
+  background: #34d399;
+}
+
+.dotRed {
+  background: #fb7185;
+}
+
+.dotZhihu {
+  background: #60a5fa;
+}
+
+.targetName {
+  font-size: 13px;
+  font-weight: 650;
+  color: #f8fafc;
+}
+
+.targetMode {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.targetStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.targetTrack {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.targetBar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--brand) 0%,
+    var(--brand-cyan) 65%,
+    #34d399 100%
+  );
+}
+
+.targetMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* 底部同步时间轴 */
+.timelineBar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timelineTrack {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.timelineFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--brand) 0%,
+    var(--brand-cyan) 60%,
+    #34d399 100%
+  );
+}
+
+.timelineSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.timelineStepActive {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bridgePane {
+    height: 52px;
+  }
+
+  .bridgeSvg {
+    display: none;
+  }
+
+  .timelineSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .theater {
+    padding: 18px 16px;
+    margin-bottom: 36px;
+  }
+
+  .savingsChip {
+    font-size: 11px;
+  }
+}

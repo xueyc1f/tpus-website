@@ -10,11 +10,46 @@ import { useMotionPreferences } from './motion-provider';
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
+  const progressRef = useRef<HTMLSpanElement>(null);
   const menuRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const { motionAllowed, isPaused, reduceMotion, toggleMotion } =
     useMotionPreferences();
+
+  useEffect(() => {
+    let rafId = 0;
+    const syncScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 18);
+      const bar = progressRef.current;
+      if (!bar) return;
+      if (!motionAllowed) {
+        bar.style.transform = 'scaleX(0)';
+        return;
+      }
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(syncScroll);
+    };
+
+    syncScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [motionAllowed]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -67,7 +102,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled ? 'true' : 'false'}>
       <div className="site-container header-inner">
         <Link
           href="/"
@@ -75,7 +110,7 @@ export function SiteHeader() {
           aria-label="Tpus 首页"
           onClick={() => setMenuOpen(false)}
         >
-          <Image src="/tpus.svg" alt="" width={34} height={34} priority />
+          <Image src="/tpus.svg" alt="" width={32} height={32} priority />
           <span translate="no">
             Tpus<span className="brand-period">.</span>
           </span>
@@ -137,6 +172,7 @@ export function SiteHeader() {
           </m.button>
         </div>
       </div>
+      <span ref={progressRef} className="header-progress" aria-hidden="true" />
       <nav
         ref={menuRef}
         id={menuId}

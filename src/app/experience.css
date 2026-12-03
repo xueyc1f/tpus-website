@@ -1,9 +1,4 @@
 @import 'tailwindcss';
 @import '../styles/base.css';
-@import '../styles/site-header.css';
-@import '../styles/hero.css';
-@import '../styles/workspace-shell.css';
-@import '../styles/workspace-content.css';
-@import '../styles/faq.css';
-@import '../styles/site-footer.css';
+@import '../styles/chrome.css';
 @import '../styles/documents.css';

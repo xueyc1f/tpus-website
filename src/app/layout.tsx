@@ -16,7 +16,7 @@ export const metadata: Metadata = generateMetadata({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#f5f8ff',
+  themeColor: '#07090f',
   colorScheme: 'light',
 };
 
@@ -24,10 +24,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN" data-type="software">
+    <html lang="zh-CN">
       <head>
-        <meta name="page-type" content="software" />
-        <meta name="site-kind" content="software" />
         <link
           rel="preload"
           href="/fonts/manrope-latin.woff2"
