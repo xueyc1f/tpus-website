@@ -1,0 +1,356 @@
+@font-face {
+  font-family: 'Tpus Sans';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 深空舞台色板（Apple × Linear 精密工作室） */
+  --stage-bg: #07090f;
+  --stage-elevated: #0d1220;
+  --stage-panel: #111827;
+  --stage-border: rgba(148, 163, 184, 0.16);
+  --stage-border-strong: rgba(148, 163, 184, 0.28);
+  --stage-ink: #f8fafc;
+  --stage-muted: #94a3b8;
+  --stage-subtle: #64748b;
+
+  /* 浅色工作室画布色板（用于产品界面展示与长文阅读） */
+  --studio-bg: #f6f8fc;
+  --studio-surface: #ffffff;
+  --studio-surface-soft: #eef2f9;
+  --studio-border: #dce4f1;
+  --studio-border-strong: #c2d0e6;
+  --studio-ink: #0f172a;
+  --studio-muted: #475569;
+  --studio-subtle: #64748b;
+
+  /* 品牌与语义色 */
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-bright: #60a5fa;
+  --brand-cyan: #38bdf8;
+  --brand-soft: rgba(37, 99, 235, 0.12);
+  --semantic-ok: #10b981;
+  --semantic-warn: #f59e0b;
+
+  /* 字体与运动曲线 */
+  --font-body:
+    'Tpus Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    system-ui, -apple-system, sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas,
+    monospace;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --header-height: 72px;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--studio-bg);
+  --color-foreground: var(--studio-ink);
+  --color-border: var(--studio-border);
+  --font-sans: var(--font-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--stage-bg);
+  color: var(--studio-ink);
+  font: 400 15px/1.7 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  outline-offset: 4px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.28);
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.site-container {
+  width: min(100% - 80px, 1240px);
+  margin-inline: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 300;
+  top: 12px;
+  left: 16px;
+  background: var(--brand);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-quint);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 通用按钮基线 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    transform 0.22s var(--ease-quint),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.button > svg {
+  transition: transform 0.22s var(--ease-quint);
+}
+
+.button:hover:not(:disabled) > svg {
+  transform: translateX(2px);
+}
+
+.button-primary {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 10px 28px -10px rgba(37, 99, 235, 0.65);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.26) inset,
+    0 14px 34px -10px rgba(37, 99, 235, 0.8);
+}
+
+.button-ghost-dark {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--stage-ink);
+}
+
+.button-ghost-dark:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.button-outline {
+  background: transparent;
+  border-color: var(--studio-border-strong);
+  color: var(--studio-ink);
+}
+
+.button-outline:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.button-small {
+  min-height: 36px;
+  padding: 6px 15px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  transition: color 0.18s ease;
+}
+
+.text-link:hover {
+  color: var(--brand-hover);
+}
+
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s var(--ease-expo);
+}
+
+.text-link:hover::after {
+  transform: scaleX(1);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+.eyebrow-dark {
+  color: var(--brand-bright);
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+@media (max-width: 1199px) {
+  .site-container {
+    width: calc(100% - 56px);
+  }
+}
+
+@media (max-width: 639px) {
+  .site-container {
+    width: calc(100% - 36px);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-container {
+    width: calc(100% - 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

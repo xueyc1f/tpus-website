@@ -1,0 +1,135 @@
+.document-page {
+  background: var(--studio-bg);
+  color: var(--studio-ink);
+  padding: calc(var(--header-height) + 64px) 0 112px;
+  min-height: 82svh;
+}
+
+.document-container {
+  max-width: 880px;
+}
+
+.document-back {
+  font-size: 13px;
+  color: var(--studio-muted);
+  margin-bottom: 32px;
+}
+
+.document-page h1 {
+  font-size: clamp(32px, 4.8vw, 54px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--studio-ink);
+  margin: 16px 0 22px;
+}
+
+.document-lead {
+  font-size: 17px;
+  color: var(--studio-muted);
+  max-width: 680px;
+  line-height: 1.85;
+}
+
+.document-content {
+  margin-top: 52px;
+  max-width: 760px;
+}
+
+.document-content h2 {
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  color: var(--studio-ink);
+  margin: 40px 0 14px;
+}
+
+.document-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 26px 0 10px;
+}
+
+.document-content p,
+.document-content li {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--studio-muted);
+  margin-bottom: 14px;
+}
+
+.document-content ol,
+.document-content ul {
+  padding-left: 22px;
+}
+
+.document-content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--brand);
+  font-weight: 500;
+}
+
+.document-content a:hover {
+  color: var(--brand-hover);
+}
+
+.document-note {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid var(--brand);
+  padding: 24px 26px;
+  margin-block: 32px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, 0.18);
+}
+
+.document-note h2 {
+  margin-top: 0;
+}
+
+.document-note p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-step {
+  padding: 28px;
+  margin-bottom: 18px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-md);
+}
+
+.guide-step h2 {
+  margin-top: 10px;
+}
+
+.guide-step p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 639px) {
+  .document-page {
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 72px;
+  }
+
+  .document-back {
+    margin-bottom: 24px;
+  }
+
+  .document-lead {
+    font-size: 15px;
+  }
+
+  .document-content {
+    margin-top: 36px;
+  }
+
+  .guide-step {
+    padding: 20px;
+  }
+}

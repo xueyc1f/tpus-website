@@ -4,7 +4,7 @@ import { seoConfig } from './seo-config';
 export interface SEOConfig {
   title: string;
   description: string;
-  keywords?: string[];
+  keywords?: readonly string[];
   canonicalUrl?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -12,75 +12,57 @@ export interface SEOConfig {
   noIndex?: boolean;
 }
 
-export function generateMetadata(config: SEOConfig): Metadata {
-  const {
+export function generateMetadata({
+  title,
+  description,
+  keywords = seoConfig.defaultKeywords,
+  canonicalUrl = seoConfig.baseUrl,
+  ogImage = seoConfig.ogImage,
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  noIndex = false,
+}: SEOConfig): Metadata {
+  return {
+    metadataBase: new URL(seoConfig.baseUrl),
     title,
     description,
-    keywords = [],
-    canonicalUrl,
-    ogImage = seoConfig.ogImage,
-    ogType = 'website',
-    twitterCard = 'summary_large_image',
-    noIndex = false,
-  } = config;
-
-  const metadata: Metadata = {
-    title,
-    description,
-    keywords: keywords.join(', '),
-    authors: [{ name: seoConfig.author }],
+    applicationName: seoConfig.siteName,
+    keywords: [...keywords],
+    authors: [{ name: seoConfig.author, url: seoConfig.social.github }],
     creator: seoConfig.creator,
     publisher: seoConfig.publisher,
     robots: noIndex ? 'noindex, nofollow' : 'index, follow',
+    alternates: { canonical: canonicalUrl },
+    icons: { icon: { url: '/tpus.svg', type: 'image/svg+xml' } },
     openGraph: {
       title,
       description,
       type: ogType,
       url: canonicalUrl,
       siteName: seoConfig.siteName,
+      locale: 'zh_CN',
       images: [
         {
           url: ogImage,
           width: seoConfig.ogImageWidth,
           height: seoConfig.ogImageHeight,
-          alt: title,
+          alt: `${seoConfig.siteName} · 内容创作与多平台发布工作台`,
         },
       ],
-      locale: 'zh_CN',
     },
     twitter: {
       card: twitterCard,
       title,
       description,
       images: [ogImage],
-      creator: seoConfig.social.twitter,
-      site: seoConfig.social.twitter,
     },
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    other: {
-      'application-name': seoConfig.siteName,
-      'apple-mobile-web-app-title': seoConfig.siteName,
-      'apple-mobile-web-app-capable': 'yes',
-      'apple-mobile-web-app-status-bar-style': 'default',
-      'format-detection': 'telephone=no',
-      'mobile-web-app-capable': 'yes',
-      'msapplication-TileColor': '#2563eb',
-      'theme-color': '#2563eb',
-    },
+    formatDetection: { telephone: false },
   };
-
-  return metadata;
 }
 
 export interface StructuredDataConfig {
   type:
-    | 'WebSite'
-    | 'Organization'
-    | 'SoftwareApplication'
-    | 'Product'
-    | 'Article';
+    'WebSite' | 'Organization' | 'SoftwareApplication' | 'Product' | 'Article';
   name?: string;
   description?: string;
   url?: string;
@@ -99,111 +81,50 @@ export function generateStructuredData(
   type: StructuredDataConfig['type'],
   config: Partial<StructuredDataConfig> = {}
 ) {
-  const commonData = {
+  const common = {
     '@context': 'https://schema.org',
     '@type': type,
+    name: config.name ?? seoConfig.siteName,
+    description: config.description ?? seoConfig.defaultDescription,
+    url: config.url ?? seoConfig.baseUrl,
   };
 
   switch (type) {
     case 'WebSite':
-      return {
-        ...commonData,
-        name: seoConfig.siteName,
-        description: seoConfig.organization.description,
-        url: seoConfig.baseUrl,
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${seoConfig.baseUrl}/search?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
-      };
-
+      return { ...common, inLanguage: 'zh-CN' };
     case 'Organization':
       return {
-        ...commonData,
-        name: seoConfig.organization.name,
-        description: seoConfig.organization.description,
-        url: seoConfig.organization.url,
-        logo: seoConfig.organization.logo,
-        foundingDate: seoConfig.organization.foundingDate,
-        sameAs: config.sameAs || seoConfig.organization.sameAs,
+        ...common,
+        logo: config.logo ?? seoConfig.organization.logo,
+        sameAs: config.sameAs ?? seoConfig.organization.sameAs,
         contactPoint: {
           '@type': 'ContactPoint',
-          contactType: seoConfig.organization.contactPoint.contactType,
-          email: seoConfig.organization.contactPoint.email,
+          ...seoConfig.organization.contactPoint,
         },
       };
-
     case 'SoftwareApplication':
       return {
-        ...commonData,
-        name: config.name || seoConfig.application.name,
-        description: config.description || seoConfig.defaultDescription,
-        url: config.url || seoConfig.baseUrl,
+        ...common,
         applicationCategory:
-          config.applicationCategory || seoConfig.application.category,
+          config.applicationCategory ?? seoConfig.application.category,
         operatingSystem:
-          config.operatingSystem || seoConfig.application.operatingSystem,
-        offers: config.offers || {
-          '@type': 'Offer',
-          price: seoConfig.application.price,
-          priceCurrency: seoConfig.application.priceCurrency,
-          availability: 'https://schema.org/InStock',
-        },
-        author: {
-          '@type': 'Organization',
-          name: seoConfig.author,
-        },
-        downloadUrl: seoConfig.application.downloadUrl,
-        softwareVersion: seoConfig.application.version,
+          config.operatingSystem ?? seoConfig.application.operatingSystem,
+        // 价格、版本和安装包仅在有正式分发信息时声明。
+        ...(config.offers ? { offers: config.offers } : {}),
       };
-
     case 'Product':
       return {
-        ...commonData,
-        name: config.name || seoConfig.application.name,
-        description: config.description || seoConfig.defaultDescription,
-        image: config.logo,
-        brand: {
-          '@type': 'Brand',
-          name: seoConfig.siteName,
-        },
-        manufacturer: {
-          '@type': 'Organization',
-          name: seoConfig.author,
-        },
-        offers: config.offers || {
-          '@type': 'Offer',
-          price: seoConfig.application.price,
-          priceCurrency: seoConfig.application.priceCurrency,
-          availability: 'https://schema.org/InStock',
-          url: seoConfig.application.downloadUrl,
-        },
+        ...common,
+        brand: { '@type': 'Brand', name: seoConfig.siteName },
+        ...(config.logo ? { image: config.logo } : {}),
+        ...(config.offers ? { offers: config.offers } : {}),
       };
-
     case 'Article':
       return {
-        ...commonData,
-        headline: config.name,
-        description: config.description,
-        url: config.url,
-        author: {
-          '@type': 'Organization',
-          name: seoConfig.author,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: seoConfig.publisher,
-          logo: {
-            '@type': 'ImageObject',
-            url: seoConfig.organization.logo,
-          },
-        },
-        datePublished: new Date().toISOString(),
-        dateModified: new Date().toISOString(),
+        ...common,
+        headline: config.name ?? seoConfig.siteName,
+        inLanguage: 'zh-CN',
+        publisher: { '@id': `${seoConfig.baseUrl}/#organization` },
       };
-
-    default:
-      return commonData;
   }
 }

@@ -1,115 +1,53 @@
+import { site } from './site-content';
+
+const keywords = [
+  'Tpus',
+  '多平台发布',
+  '内容管理',
+  '内容创作',
+  '浏览器工作流',
+  'Markdown 编辑器',
+  '知识库',
+  'AI 创作',
+] as const;
+
 export const seoConfig = {
-  baseUrl: 'https://www.turbopush.top',
-  siteName: 'TurboPush',
-  defaultTitle:
-    'TurboPush - 多平台内容发布管理工具 | 免费下载支持Chrome和Edge浏览器',
-  defaultDescription:
-    'TurboPush 是一个强大的多平台内容发布和管理工具，支持微博、微信、抖音、小红书等8个主流平台。提供智能内容创作、定时发布、安装指南等功能。需要Chrome或Edge浏览器支持，完全免费下载。',
-  defaultKeywords: [
-    'TurboPush',
-    '多平台发布',
-    '内容管理',
-    '社交媒体工具',
-    '定时发布',
-    '内容创作',
-    '桌面应用',
-    '营销工具',
-    '自媒体工具',
-    '微博发布',
-    '微信公众号',
-    '抖音发布',
-    '小红书',
-    'Chrome浏览器',
-    '免费下载',
-    'Windows',
-    'macOS',
-    'Linux',
-    '快推助手',
-  ],
-  author: 'TurboPush Team',
-  creator: 'TurboPush',
-  publisher: 'TurboPush',
-
-  // Social media handles
+  baseUrl: site.url,
+  siteName: site.name,
+  defaultTitle: 'Tpus · 内容创作与多平台发布工作台',
+  defaultDescription: site.description,
+  defaultKeywords: keywords,
+  author: site.name,
+  creator: site.name,
+  publisher: site.name,
   social: {
-    twitter: '@turbopush',
-    github: 'https://github.com/xueyc1f',
-    email: 'kube.call@gmail.com',
+    github: site.docsUrl,
+    email: site.contactEmail,
   },
-
-  // Open Graph defaults
-  ogImage: '/og-image.jpg',
+  ogImage: '/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-
-  // Verification codes (replace with actual codes)
-  verification: {
-    google: 'your-google-verification-code',
-    baidu: 'your-baidu-verification-code',
-    bing: 'your-bing-verification-code',
-  },
-
-  // Structured data defaults
   organization: {
-    name: 'TurboPush',
-    url: 'https://www.turbopush.top',
-    logo: 'https://www.turbopush.top/og-image.jpg',
-    description: 'TurboPush 是一个强大的多平台内容发布和管理工具',
-    foundingDate: '2024',
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/tpus.svg`,
+    description: site.description,
     contactPoint: {
-      contactType: 'customer service',
-      email: 'kube.call@gmail.com',
+      contactType: 'customer support',
+      email: site.contactEmail,
     },
-    sameAs: ['https://github.com/xueyc1f'],
+    sameAs: [site.docsUrl],
   },
-
-  // Application specific data
   application: {
-    name: 'TurboPush',
+    name: site.name,
     category: 'BusinessApplication',
-    operatingSystem: 'Windows, macOS, Linux',
-    version: '0.0.1',
-    downloadUrl: 'https://www.turbopush.top/#download',
-    price: '0',
-    priceCurrency: 'CNY',
+    operatingSystem: 'macOS, Windows, Linux',
   },
-
-  // Single-page website configuration
   pages: {
     home: {
-      title: 'TurboPush - 多平台内容发布管理工具 | 支持8个主流平台免费下载',
-      description:
-        'TurboPush 是专业的多平台内容发布工具，支持微博、微信公众号、抖音、小红书、B站、知乎等多个主流平台。提供智能内容创作、一键发布、安装指南、团队介绍和技术支持。需要Chrome或Edge浏览器，完全免费下载，支持Windows/macOS/Linux系统。',
-      keywords: [
-        'TurboPush',
-        '多平台发布',
-        '内容管理',
-        '社交媒体工具',
-        '定时发布',
-        '内容创作',
-        '微博发布工具',
-        '微信公众号管理',
-        '抖音内容发布',
-        '小红书营销',
-        'B站UP主工具',
-        '知乎内容管理',
-        'Twitter发布',
-        'LinkedIn营销',
-        'Chrome浏览器',
-        'Edge浏览器',
-        '免费下载',
-        'Windows软件',
-        'macOS应用',
-        'Linux工具',
-        '桌面应用',
-        '营销工具',
-        '自媒体工具',
-        '内容营销',
-        '社交媒体管理',
-        '安装指南',
-        '技术支持',
-        '快推助手',
-      ],
+      title: 'Tpus · 把创作的时间，还给创作',
+      description: site.description,
+      keywords,
     },
   },
-};
+} as const;

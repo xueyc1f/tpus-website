@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // 第三方技能及其验收产物不属于官网源码。
+  { ignores: ['.agents/**', '.taste-skill/**'] },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   ...compat.extends('prettier'),
 ];

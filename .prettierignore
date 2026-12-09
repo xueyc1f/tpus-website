@@ -6,3 +6,6 @@ build
 *.lock
 *.log
 .git
+
+# 保留代理技能目录的原始格式
+.agents

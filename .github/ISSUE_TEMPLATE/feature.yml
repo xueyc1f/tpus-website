@@ -1,23 +1,24 @@
-name: 功能建议
-description: 对TurboPush提出一个功能建议
-title: "[功能建议]: "
-labels: ["enhancement"]
+name: 官网功能建议
+description: 对 Tpus 产品官网的内容、导航或交互提出建议。
+title: '[官网建议]: '
+labels: ['enhancement']
 body:
   - type: markdown
     attributes:
       value: |
-        感谢提出功能建议，我们将仔细考虑！
+        这里收集 Tpus 产品官网的建议。
+        Tpus 应用的功能需求请到产品仓库 https://github.com/xueyc1f/tpus-project 反馈。
   - type: textarea
     id: related-problem
     attributes:
-      label: 你的功能建议是否具有实际使用场景？
-      description: 清晰并简洁地描述你的需求，例如，在XX场景下，该功能可以解决什么问题。
+      label: 使用场景与建议
+      description: 请说明涉及哪个页面、当前遇到的问题，以及期望的改进。
     validations:
-      required: false
+      required: true
   - type: textarea
     id: additional-context
     attributes:
-      label: 你有其他上下文或截图吗？
-      description: 在此处添加有关功能请求的任何其他上下文或截图。
+      label: 补充说明
+      description: 可以附上页面地址或参考示例。
     validations:
       required: false
