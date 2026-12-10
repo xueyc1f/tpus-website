@@ -1,303 +1,483 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import Image from 'next/image';
-import { AnimatePresence } from 'motion/react';
-import * as m from 'motion/react-m';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
+import { useInView } from 'motion/react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowUpRight, BookOpen, FileText, Plus, Workflow } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  FileText,
+  Layers3,
+  Monitor,
+  Pause,
+  Play,
+  Plus,
+  Workflow,
+} from 'lucide-react';
 import { site } from '@/lib/site-content';
 import { useMotionPreferences } from './motion-provider';
+import {
+  ContentPreview,
+  KnowledgePreview,
+  ScriptPreview,
+} from './capabilities-preview';
 import styles from './capabilities-section.module.css';
 
-if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger, useGSAP);
+if (typeof window !== 'undefined') gsap.registerPlugin(useGSAP);
+
+const AUTO_ROTATE_INTERVAL_MS = 8000;
 
 const chapters = [
   {
     id: 'content-library',
     kicker: '内容编辑',
-    title: '文章、图文与视频统一整理',
-    description:
-      '在同一座内容库中管理长文、图文与视频，内置 Markdown 编辑器与排版主题，本地图片随正文一并沉淀。',
+    summary: '让灵感有处安放',
+    title: '从一个想法，到一篇好内容。',
+    description: '文章、图文、视频统一整理，专注创作本身。',
     points: ['Markdown 排版', '图文与视频', '本地媒体托管'],
-    path: 'Tpus / 内容管理',
-    image: '/product/content-library.jpg',
-    width: 840,
-    height: 509,
-    alt: 'Tpus 内容管理页面，展示文章列表和文章、图文、视频筛选',
+    illustration:
+      '内容编辑示意：文章与排版预览居中，图文素材和视频卡片分列两侧。',
     icon: FileText,
+    preview: ContentPreview,
   },
   {
     id: 'knowledge-library',
     kicker: '知识素材',
-    title: '导入资料并做本地语义检索',
-    description:
-      '支持导入文本、Markdown、网页链接与 RSS/Atom 订阅，本地分块建索引，随时按语义召回过往参考素材。',
+    summary: '让积累再次带来灵感',
+    title: '需要的参考，就在你的积累里。',
+    description: '导入资料与订阅，用语义检索找回相关素材。',
     points: ['RSS / Atom 订阅', '本地向量索引', '语义召回'],
-    path: 'Tpus / 知识库',
-    image: '/product/knowledge-library.jpg',
-    width: 840,
-    height: 538,
-    alt: 'Tpus 知识库页面，展示资料条目与检索状态',
+    illustration:
+      '知识素材示意：Markdown、网页与 RSS 资料汇入知识库，按语义检索相关摘录。',
     icon: BookOpen,
+    preview: KnowledgePreview,
   },
   {
     id: 'publishing-scripts',
     kicker: '发布脚本',
-    title: '录制操作，先检查测试再复用',
-    description:
-      '在受管理的浏览器中录制目标平台的发布动作并绑定变量，检查步骤链与测试结果后再投入日常发布。',
+    summary: '让重复操作成为流程',
+    title: '操作录一次，发布有章可循。',
+    description: '录制发布动作，绑定内容，检查与测试后复用。',
     points: ['可视化工作台', '变量预设绑定', '脚本检查与测试'],
-    path: 'Tpus / 发布脚本',
-    image: '/product/publishing-scripts.jpg',
-    width: 840,
-    height: 519,
-    alt: 'Tpus 发布脚本列表，展示脚本的检查与测试状态',
+    illustration:
+      '发布脚本示意：打开页面、填入内容、提交并核对结果形成步骤链；检查、测试和启用是独立操作。',
     icon: Workflow,
+    preview: ScriptPreview,
   },
 ] as const;
 
 export function CapabilitiesSection() {
-  const rootRef = useRef<HTMLElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const hasEnteredRef = useRef(false);
+  const lastShownChapterRef = useRef<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const rotationButtonRef = useRef<HTMLButtonElement>(null);
+  const rotationPointerRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const { motionAllowed } = useMotionPreferences();
+  const [isCompact, setIsCompact] = useState(false);
+  const [rotationPaused, setRotationPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [pageVisible, setPageVisible] = useState(false);
+  const [systemMotionAllowed, setSystemMotionAllowed] = useState(false);
+  const { motionAllowed, isPaused } = useMotionPreferences();
+  const isShowcaseInView = useInView(showcaseRef, { amount: 0.18, once: true });
+  const isStageInView = useInView(stageRef, { amount: 0.4 });
+  // useReducedMotion 只读取初始化偏好；轮播直接跟随实时系统媒体查询。
+  const rotationAllowed = !isPaused && systemMotionAllowed;
+  const isRotating =
+    rotationAllowed &&
+    isStageInView &&
+    pageVisible &&
+    !rotationPaused &&
+    !isHovered;
   const activeChapter = chapters[activeIndex];
+  const Preview = activeChapter.preview;
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 900px)');
+    const update = () => setIsCompact(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncVisibility = () =>
+      setPageVisible(document.visibilityState === 'visible');
+    const syncMotion = () => setSystemMotionAllowed(!media.matches);
+    syncVisibility();
+    syncMotion();
+    document.addEventListener('visibilitychange', syncVisibility);
+    media.addEventListener('change', syncMotion);
+    return () => {
+      document.removeEventListener('visibilitychange', syncVisibility);
+      media.removeEventListener('change', syncMotion);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isRotating) return;
+    // 每次只安排下一次切换；暂停、离屏、手动选择和卸载都清理旧计时器。
+    const timer = window.setTimeout(() => {
+      if (
+        document.visibilityState !== 'visible' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        return;
+      setActiveIndex((index) => (index + 1) % chapters.length);
+    }, AUTO_ROTATE_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isRotating]);
 
   useGSAP(
     () => {
-      if (!motionAllowed) return;
+      if (!isShowcaseInView || hasEnteredRef.current) return;
+      // 首次可见即消费入场机会，暂停或系统减动效后恢复也不重播。
+      if (
+        !motionAllowed ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        hasEnteredRef.current = true;
+        return;
+      }
       const media = gsap.matchMedia();
-
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-cap-reveal]', {
-          opacity: 0,
-          y: 26,
-          duration: 0.78,
-          stagger: 0.09,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top 78%',
-            once: true,
-          },
+        if (hasEnteredRef.current) return;
+        hasEnteredRef.current = true;
+        const isDesktop = window.matchMedia('(min-width: 901px)').matches;
+        const timeline = gsap.timeline({
+          defaults: { ease: 'power3.out' },
         });
 
-        gsap.from('[data-cap-pill]', {
-          opacity: 0,
-          y: 12,
-          scale: 0.94,
-          duration: 0.52,
-          stagger: 0.055,
-          ease: 'back.out(1.6)',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        });
-      });
-
-      media.add(
-        '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-        () => {
-          const items = gsap.utils.toArray<HTMLElement>('[data-cap-chapter]');
-          items.forEach((item, index) => {
-            ScrollTrigger.create({
-              trigger: item,
-              start: 'top 56%',
-              end: 'bottom 44%',
-              onEnter: () => setActiveIndex(index),
-              onEnterBack: () => setActiveIndex(index),
-            });
-          });
-
-          gsap.fromTo(
-            '[data-cap-frame]',
-            { scale: 0.96, y: 24 },
+        timeline
+          .addLabel('showcase')
+          .from(
+            '[data-showcase-nav]',
             {
-              scale: 1,
-              y: 0,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: rootRef.current,
-                start: 'top 75%',
-                end: 'top 25%',
-                scrub: 0.35,
-              },
-            }
+              opacity: 0,
+              x: isDesktop ? -16 : 0,
+              y: isDesktop ? 0 : -10,
+              duration: 0.42,
+            },
+            'showcase'
+          )
+          .from(
+            '[data-showcase-stage]',
+            {
+              opacity: 0,
+              x: isDesktop ? 16 : 0,
+              y: isDesktop ? 0 : 14,
+              duration: 0.48,
+            },
+            'showcase+=0.07'
+          )
+          .from(
+            '[data-showcase-tab]',
+            {
+              opacity: 0,
+              y: 8,
+              duration: 0.24,
+              stagger: 0.06,
+              ease: 'power2.out',
+            },
+            'showcase+=0.16'
           );
-        }
-      );
-
+      });
       return () => media.revert();
     },
-    { scope: rootRef, dependencies: [motionAllowed], revertOnUpdate: true }
+    {
+      scope: showcaseRef,
+      dependencies: [isShowcaseInView, motionAllowed],
+      revertOnUpdate: true,
+    }
   );
+
+  useGSAP(
+    () => {
+      if (!isShowcaseInView || lastShownChapterRef.current === activeIndex)
+        return;
+      if (
+        !motionAllowed ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        lastShownChapterRef.current = activeIndex;
+        return;
+      }
+      const media = gsap.matchMedia();
+      media.add('(prefers-reduced-motion: no-preference)', () => {
+        if (lastShownChapterRef.current === activeIndex) return;
+        lastShownChapterRef.current = activeIndex;
+        // 切换与偏好变化会还原时间线，恢复后仅在下一次切换时播放。
+        gsap
+          .timeline({ defaults: { ease: 'power3.out' } })
+          .addLabel('scene')
+          .from(
+            '[data-scene-part]',
+            {
+              opacity: 0,
+              y: 14,
+              duration: 0.38,
+              stagger: 0.055,
+            },
+            'scene'
+          );
+      });
+      return () => media.revert();
+    },
+    {
+      scope: stageRef,
+      dependencies: [activeIndex, motionAllowed, isShowcaseInView],
+      revertOnUpdate: true,
+    }
+  );
+
+  function handleTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) {
+    let next = index;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = chapters.length - 1;
+    else if (event.key === (isCompact ? 'ArrowRight' : 'ArrowDown'))
+      next = (index + 1) % chapters.length;
+    else if (event.key === (isCompact ? 'ArrowLeft' : 'ArrowUp'))
+      next = (index - 1 + chapters.length) % chapters.length;
+    else return;
+    event.preventDefault();
+    setRotationPaused(true);
+    setActiveIndex(next);
+    tabRefs.current[next]?.focus();
+  }
 
   return (
     <section
-      ref={rootRef}
       id="experience"
       className={styles.section}
       aria-labelledby="experience-title"
+      data-motion={motionAllowed}
     >
       <div className="site-container">
-        <div className={styles.platformStrip} data-cap-reveal="">
+        <div className={styles.platformStrip}>
           <span className={styles.platformLabel}>内置与可扩展平台目录</span>
           <div className={styles.platformPills}>
-            <span data-cap-pill="">微信公众号</span>
-            <span data-cap-pill="">小红书</span>
-            <span data-cap-pill="">知乎</span>
-            <span data-cap-pill="">哔哩哔哩</span>
-            <span className={styles.platformCustom} data-cap-pill="">
+            <span>微信公众号</span>
+            <span>小红书</span>
+            <span>知乎</span>
+            <span>哔哩哔哩</span>
+            <span className={styles.platformCustom}>
               更多自定义平台 <Plus size={12} aria-hidden="true" />
             </span>
           </div>
         </div>
 
-        <div className={styles.header} data-cap-reveal="">
+        <div className={styles.header}>
           <div>
             <p className="eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              工作台实景
+              创作工作台
             </p>
             <h2 id="experience-title">内容、知识与脚本，各归其位</h2>
           </div>
           <p className={styles.headerLead}>
-            从文章排版、知识素材沉淀到平台脚本测试，核心工作流都在本地桌面与服务端之间保持一致。滚动或点选左侧模块，预览真实工作台界面。
+            整理创作，找回灵感，复用发布流程。
+            <br />
+            点选一个模块，看看它如何融入你的日常。
           </p>
         </div>
 
-        <div className={styles.showcase}>
-          <div
-            className={styles.chapterList}
-            role="list"
-            aria-label="核心工作台能力"
-          >
-            {chapters.map((chapter, index) => {
-              const Icon = chapter.icon;
-              const isActive = activeIndex === index;
-              return (
-                <article key={chapter.id} role="listitem" data-cap-chapter="">
+        <div
+          ref={showcaseRef}
+          className={styles.showcase}
+          role="group"
+          aria-roledescription="轮播"
+          aria-label="工作台能力预览"
+          data-rotating={isRotating}
+          style={
+            {
+              '--rotation-duration': `${AUTO_ROTATE_INTERVAL_MS}ms`,
+            } as CSSProperties
+          }
+          onPointerEnter={(event) => {
+            if (event.pointerType !== 'touch') setIsHovered(true);
+          }}
+          onPointerLeave={() => setIsHovered(false)}
+          onFocusCapture={(event) => {
+            // 点击播放控件时保留按下前的动作；键盘进入或操作内容时停在当前项。
+            if (
+              event.nativeEvent.target !== rotationButtonRef.current ||
+              !rotationPointerRef.current
+            ) {
+              setRotationPaused(true);
+            }
+          }}
+        >
+          <div className={styles.navigator} data-showcase-nav="">
+            <div className={styles.navigatorHeading}>
+              <span>探索工作台</span>
+              <button
+                ref={rotationButtonRef}
+                className={styles.rotationControl}
+                type="button"
+                disabled={!rotationAllowed}
+                aria-label={
+                  !rotationAllowed
+                    ? '动态效果已关闭，手动切换工作台'
+                    : rotationPaused
+                      ? '继续工作台轮播'
+                      : '暂停工作台轮播'
+                }
+                onPointerDown={() => {
+                  rotationPointerRef.current = true;
+                }}
+                onPointerCancel={() => {
+                  rotationPointerRef.current = false;
+                }}
+                onBlur={() => {
+                  rotationPointerRef.current = false;
+                }}
+                onClick={() => {
+                  rotationPointerRef.current = false;
+                  if (rotationPaused) {
+                    setRotationPaused(false);
+                    setIsHovered(false);
+                    return;
+                  }
+                  setRotationPaused(true);
+                }}
+              >
+                {!rotationAllowed || rotationPaused ? (
+                  <Play size={13} aria-hidden="true" />
+                ) : (
+                  <Pause size={13} aria-hidden="true" />
+                )}
+                <span>
+                  {!rotationAllowed
+                    ? '手动切换'
+                    : rotationPaused
+                      ? '继续轮播'
+                      : '暂停轮播'}
+                </span>
+              </button>
+            </div>
+            <div
+              className={styles.chapterList}
+              role="tablist"
+              aria-label="核心工作台能力"
+              aria-orientation={isCompact ? 'horizontal' : 'vertical'}
+            >
+              {chapters.map((chapter, index) => {
+                const Icon = chapter.icon;
+                return (
                   <button
+                    key={chapter.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    id={`experience-tab-${chapter.id}`}
                     type="button"
-                    className={`${styles.chapterCard} ${
-                      isActive ? styles.chapterCardActive : ''
-                    }`}
-                    aria-pressed={isActive}
-                    onClick={() => setActiveIndex(index)}
+                    role="tab"
+                    className={styles.chapterCard}
+                    data-showcase-tab=""
+                    aria-label={chapter.kicker}
+                    aria-selected={activeIndex === index}
+                    aria-controls="experience-preview"
+                    tabIndex={activeIndex === index ? 0 : -1}
+                    onClick={() => {
+                      setRotationPaused(true);
+                      setActiveIndex(index);
+                    }}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
                   >
-                    <span
-                      className={styles.chapterAccentBar}
-                      aria-hidden="true"
-                    />
-                    <div className={styles.chapterTop}>
+                    <span className={styles.chapterIcon}>
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <span className={styles.chapterCopy}>
                       <span className={styles.chapterKicker}>
-                        <Icon size={14} aria-hidden="true" />
                         {chapter.kicker}
                       </span>
-                      <span className={`${styles.chapterIndex} tabular-nums`}>
-                        0{index + 1}
+                      <span className={styles.chapterSummary}>
+                        {chapter.summary}
                       </span>
-                    </div>
-                    <h3>{chapter.title}</h3>
-                    <p>{chapter.description}</p>
-                    <ul className={styles.chapterPoints}>
-                      {chapter.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <div className={styles.mobileShot}>
-                      <Image
-                        src={chapter.image}
-                        alt={chapter.alt}
-                        width={chapter.width}
-                        height={chapter.height}
-                        sizes="100vw"
-                        loading="lazy"
-                      />
-                    </div>
+                      <span className={styles.chapterDescription}>
+                        {chapter.description}
+                      </span>
+                    </span>
+                    {activeIndex === index && (
+                      <span
+                        key={index}
+                        className={styles.rotationTrack}
+                        aria-hidden="true"
+                      >
+                        <span className={styles.rotationProgress} />
+                      </span>
+                    )}
+                    <ArrowUpRight
+                      className={styles.chapterArrow}
+                      size={17}
+                      aria-hidden="true"
+                    />
                   </button>
-                </article>
-              );
-            })}
+                );
+              })}
+            </div>
+            <div className={styles.navigatorNote}>
+              <Monitor size={15} aria-hidden="true" />
+              <span>留一处空间，专注自己的创作。</span>
+            </div>
           </div>
 
-          <div className={styles.stickyStage}>
-            <div className={styles.frame} data-cap-frame="">
-              <div className={styles.frameChrome}>
-                <div className={styles.frameDots} aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
+          <div ref={stageRef} className={styles.stage} data-showcase-stage="">
+            <div className={styles.stageToolbar}>
+              <span>
+                <Layers3 size={16} aria-hidden="true" /> Tpus 工作空间
+              </span>
+              <span className={styles.previewLabel}>能力示意</span>
+            </div>
+            <div
+              id="experience-preview"
+              className={styles.preview}
+              role="tabpanel"
+              aria-live={isRotating ? 'off' : 'polite'}
+              tabIndex={0}
+              aria-labelledby={`experience-tab-${activeChapter.id}`}
+            >
+              <div className={styles.previewHeading}>
+                <h3>{activeChapter.title}</h3>
+                <p>{activeChapter.description}</p>
+              </div>
+              <div
+                className={styles.scene}
+                role="img"
+                aria-label={activeChapter.illustration}
+              >
+                <div aria-hidden="true">
+                  <Preview />
                 </div>
-                <span className={styles.framePath}>{activeChapter.path}</span>
-                <span aria-hidden="true">桌面实景</span>
               </div>
-              <div className={styles.frameViewport}>
-                <AnimatePresence initial={false} mode="wait">
-                  <m.div
-                    key={activeChapter.id}
-                    className={styles.frameImageWrap}
-                    initial={
-                      motionAllowed
-                        ? {
-                            opacity: 0,
-                            scale: 1.03,
-                            clipPath: 'inset(6% 0% 0% 0% round 12px)',
-                          }
-                        : false
-                    }
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      clipPath: 'inset(0% 0% 0% 0% round 12px)',
-                    }}
-                    exit={
-                      motionAllowed
-                        ? {
-                            opacity: 0,
-                            scale: 0.985,
-                            clipPath: 'inset(0% 0% 6% 0% round 12px)',
-                          }
-                        : undefined
-                    }
-                    transition={{
-                      duration: motionAllowed ? 0.36 : 0,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    <Image
-                      src={activeChapter.image}
-                      alt={activeChapter.alt}
-                      width={activeChapter.width}
-                      height={activeChapter.height}
-                      sizes="(max-width: 1023px) 100vw, 56vw"
-                      className={styles.frameImage}
-                      loading="lazy"
-                    />
-                  </m.div>
-                </AnimatePresence>
-              </div>
-              <div className={styles.frameFooter}>
-                <p className={styles.frameCaption}>
-                  <strong>{activeChapter.kicker}</strong>
-                  {activeChapter.title}
-                </p>
-                <span className={`${styles.frameCounter} tabular-nums`}>
-                  0{activeIndex + 1} / 0{chapters.length}
-                </span>
-              </div>
+              <ul className={styles.featureList}>
+                {activeChapter.points.map((point) => (
+                  <li key={point}>
+                    <Check size={13} aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className={styles.bottomRow} data-cap-reveal="">
-          <p className={styles.bottomNote}>
-            截图取自 Tpus 当前真实桌面工作台界面。
-          </p>
+        <div className={styles.bottomRow}>
+          <p className={styles.bottomNote}>以上为演示内容绘制的能力示意。</p>
           <a
             className="text-link"
             href={site.docsUrl}
